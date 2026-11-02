@@ -1,0 +1,35 @@
+# Agent scratch, and git worktrees if an agent makes them here. One folder per
+# piece of work under .agents/ is scratch and never the record. Neither belongs
+# in history.
+.agents/
+.worktrees/
+
+# Local environment
+.env
+.env.*
+!.env.example
+.DS_Store
+node_modules/
+
+# -----------------------------------------------------------------------------
+# Deliberately NOT enabled, because they would bite a normal project.
+#
+# A blunt rule against anything data-shaped is good defence where no such file
+# is ever legitimate, and quietly destructive where one is. A project with test
+# fixtures in CSV, or a data/ folder of public reference tables, would find them
+# silently uncommitted and hard to diagnose.
+#
+# So: uncomment any line below that is true of YOUR project, and leave the rest.
+# If you do uncomment the CSV line, add an exception for any fixture you need,
+# as a line starting with ! that names the file exactly, below the rule.
+#
+# *.csv
+# *.xlsx
+# *.xls
+# *.mdb
+# *.accdb
+# data/
+# extracts/
+# *-internal.md
+# *-confidential.md
+# *-transcript.md
