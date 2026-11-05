@@ -1,0 +1,614 @@
+# Authentic: Grooves website
+
+Authentic: Grooves is a performance-based dance collective in Denver, making work since 2018. It has been an LLC since
+2020, and has just started talking with a lawyer about applying for 501(c)(3) nonprofit status, which it hopes to have
+by 2027. Its website, authenticgrooves.com, is where audiences, dancers and supporters find out what the company is
+doing, and where they buy tickets, buy merch or give money. The replacement keeps the company's look, costs nothing to
+run beyond the domain, and lets the people who run the company publish without touching layout, HTML or CSS.
+
+Corrected on 5 November 2026: until then, the company was recorded here as a 501(c)(3) already
+([decision record 0001](decisions/0001-not-yet-a-501c3.md)).
+
+Facts about the current site were observed on 2 November 2026, and what the AG team said comes from its meeting on
+5 November 2026. Everything about the new site is decided, apart from the open questions at the end, and none of it is
+built yet. Anything marked *Inferred* is a guess that still needs confirming.
+
+## Who it is for
+
+Visitors come for one of four reasons: to see a show, to dance with the company, to support it, or to book or
+collaborate with it. Most arrive on a phone, as the content lead has seen for herself. Many probably come from
+Instagram, Facebook or a flyer (*Inferred*). Cloudflare Web Analytics can measure both once the domain's DNS has moved,
+if the old site is routed through Cloudflare.
+
+Editors are the company's content lead, the company owner and a company member, with the maintainer stepping in when
+something goes wrong. None of them is a web designer, and the content lead does most of the work. What she wants is to
+write a heading, write the words, add some photos or a PDF brochure, and have the site make it look good. The AG team,
+in these documents, means the content lead, the company owner and the company member.
+
+The maintainer runs the infrastructure part-time, as a junior developer working with an AI agent. Anything that needs
+his regular attention is a cost.
+
+## What counts as working
+
+- An editor can publish an event unaided, and it looks right on a phone and on a desktop. A first event takes under
+  fifteen minutes (*Inferred*: a target to confirm by watching the content lead do it).
+- Events leave the upcoming list by themselves once their date has passed, and stay on the site as a record of past
+  events, newest first. Nobody has to remember to move them.
+- On a phone, what is coming up shows near the top of the home page and the events pages, without a long scroll.
+- Everything an event says is text on the page: title, date, time, venue, price and ticket link. A flyer can sit beside
+  it but never holds the only copy of a detail. Event pages carry structured event data so search engines can read
+  them ([Google](https://developers.google.com/search/docs/appearance/structured-data/event)).
+- The site is designed for a screen 360 px wide first and widens from there, with no sideways scrolling at any width.
+- It meets WCAG 2.2 Level AA ([W3C](https://www.w3.org/TR/WCAG22/)). That includes keyboard operation, visible focus,
+  text contrast of at least 4.5:1, tap targets of at least 24 by 24 CSS pixels, and alt text on every meaningful image.
+  The editor asks for alt text whenever an image goes in.
+- Anything that moves by itself for more than five seconds, such as a background video or a carousel, has a way to
+  pause it ([W3C](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)), and stays still for visitors
+  whose device asks for less motion.
+- One page, at authenticgrooves.com/support, lists every way to buy a ticket, buy merch or give, and one QR code, for
+  flyers and the merch table, leads to it. The page lists only accounts that belong to the company. Its web address
+  works on the old site first, so flyers printed before cutover can carry the code. Printed QR codes and links point at
+  the company's own web addresses, never straight at a payment service, so changing services never means reprinting a
+  flyer.
+- The site calls a gift tax-deductible only when it goes through Fractured Atlas, and then only in Fractured Atlas's
+  own wording, "tax-deductible to the extent permitted by law", which Fractured Atlas requires word for word on any
+  website that asks for gifts or mentions it
+  ([Fractured Atlas](https://fracturedatlas.zendesk.com/hc/en-us/articles/360002651654)). A gift is deductible only
+  when it goes to a qualified organization
+  ([IRS](https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contribution-deductions)), so
+  payments to the company itself, by card, Venmo, PayPal or cash, are not.
+- Somebody who will not use the website can still take part: every page shows a contact email, tickets can be bought
+  at the door, and printed programs stay available as PDFs.
+- Pages meet Google's "good" Core Web Vitals thresholds for at least 75% of page views, measured on real visits: the
+  main content shown within 2.5 seconds, a response to input within 200 milliseconds, and layout shift of 0.1 or less
+  ([web.dev](https://web.dev/articles/defining-core-web-vitals-thresholds)). Images are resized and compressed
+  automatically, whatever an editor uploads.
+- Running costs are $0 a month apart from the domain registration. Payment services charge per sale, as the cost table
+  shows.
+- Nothing needs routine maintenance. There is no server to patch and no plugin to update, and the live site keeps
+  serving if nobody touches the code for months.
+- Every web address visitors could have saved from the old site still works after cutover, through a permanent (301)
+  redirect. That covers the old sitemap's pages, products, product categories, Tickera events and ticket templates,
+  plus the PDF programs, which may be on printed QR codes. Pages left behind redirect to the nearest new page. Author
+  pages and Tickera's key entries get no redirect, because the redirect file is public.
+- No card details, buyer lists or registrant lists pass through code in this repository.
+- An editor's mistake can be undone. The content is exported every night, so at most a day's work can be lost, and the
+  maintainer restores it. Sanity's free plan keeps three days of draft history and no backups of its own
+  ([Sanity pricing](https://www.sanity.io/pricing)).
+
+## What it will not do
+
+- Take payments, run a cart or checkout, or hold accounts. Money, and anything that produces a list of people's names,
+  goes to a payment service or to a venue's own ticketing.
+- Let editors design layouts. They choose from a fixed set of sections built for this site, so dragging things around
+  cannot break a page.
+- Offer clickable spots drawn on an image. Words drawn into a picture cannot be read by screen readers or search
+  engines, and spots drawn on it do not line up on a phone (*Inferred*), so each thing to click gets a real button
+  beside or below the picture.
+- Carry Authentic: Creations, the drone, photo and video services. They have their own site, and this one links to it
+  at most. The AG team confirms this, along with every other page left behind, when the content moves.
+- Run a blog or comments. The current site publishes no posts.
+- Manage classes. Sign-ups for classes and programs are Zeffy registrations or Google Forms, linked from the class.
+- Run raffles. Colorado licenses them only for nonprofits that have existed in the state for at least five years
+  ([Colorado](https://www.coloradosos.gov/pubs/bingo_raffles/FAQs/licenses.html)).
+
+## What has to be true
+
+- The current site stays live while the new one is built. The AG team keeps editing it as usual until a freeze date
+  the content lead picks, no later than Friday 20 November 2026. After that she makes only urgent changes there, such
+  as a new event or a correction, and the maintainer's last pass before cutover carries them across, so nothing is
+  entered twice. Beyond the AG team's edits, the old site changes only through the delivery plan's steps: the
+  pay-or-give page and the links to the new payment services, its WooCommerce shop closing once the new store opens,
+  the DNS move, and deleting unused Tickera check-in keys. Once the new site is ready, a quick cutover replaces it.
+- Cutover happens only when the content lead, the company owner and the maintainer have all agreed, and it can be
+  reversed quickly through steps written down and rehearsed beforehand.
+- Previews & Pairings, on 9 and 10 January 2027, never depends on the new site being ready.
+- Zeffy carries money only once it accepts the company: it verifies the account with the company described
+  accurately, as an LLC working toward 501(c)(3) status, or says yes in writing. Zeffy's first requirement is being a
+  nonprofit or registered charity, though not 501(c) status, and organizations still waiting for that status can start
+  ([Zeffy eligibility](https://support.zeffy.com/is-my-organization-eligible-to-use-zeffy-8m24r)). The question is
+  whether Zeffy counts this LLC as a nonprofit. Through a fiscal sponsor, the account is in the sponsor's name, under
+  the sponsor's EIN, and every payment goes to the sponsor's bank account
+  ([Zeffy fiscal sponsorship](https://support.zeffy.com/fiscal-sponsorships-on-zeffy-us-accounts-hkban)). Zeffy issues
+  US tax receipts only for registered 501(c)(3) organizations
+  ([Zeffy receipts](https://support.zeffy.com/setting-up-your-account-to-generate-receipts-e2fi1)). The AG team is
+  opening a free Zeffy account to find out, and reports back by Friday 20 November 2026. Until Zeffy is in place, the
+  interim services under "How it fits together" carry tickets, merch and payments in person.
+- Fractured Atlas stays the route for tax-deductible gifts, whatever Zeffy answers, until the company's own 501(c)(3)
+  determination arrives. It rules itself out as Zeffy's sponsor: its sponsorship cannot take ticket, class or merch
+  money
+  ([Fractured Atlas](https://fracturedatlas.zendesk.com/hc/en-us/articles/115003705614-Prohibited-Activity-Process-or-Accept-Earned-Revenue-through-Your-Fund)),
+  and its projects may not open services in its name
+  ([Fractured Atlas](https://fracturedatlas.zendesk.com/hc/en-us/articles/115004231033-Prohibited-Activity-Register-for-Products-or-Services-That-Require-Fractured-Atlas-s-Name)).
+  It approves any wording that asks for gifts or mentions it, sent at least five business days ahead, bans words such
+  as "umbrella" and "partner", and may have gifts from an unapproved ask returned
+  ([Fractured Atlas](https://fracturedatlas.zendesk.com/hc/en-us/articles/115001290293-Review-and-Approval-of-Donation-Solicitation-Letters-and-Materials)).
+- Merch given for a gift is settled before Previews & Pairings. A gift through Fractured Atlas that comes with merch is
+  only partly deductible: Fractured Atlas's partially deductible wording applies, and the company reports the item's
+  value to the donor and to Fractured Atlas
+  ([Fractured Atlas](https://fracturedatlas.zendesk.com/hc/en-us/articles/115001294033-Partially-Tax-Deductible-Donations)).
+  Money paid to the company for merch or classes is a sale
+  ([Fractured Atlas](https://fracturedatlas.zendesk.com/hc/en-us/articles/360013061893-Earned-vs-Contributed-Revenue)).
+  How the merch table and the donation-based classes work is for the lawyer (open question 8).
+- Sanity's free plan stays roughly as it is: 20 user seats, 10,000 documents, 100 GB of assets and 100 GB of bandwidth
+  a month ([Sanity pricing](https://www.sanity.io/pricing)). The current site's 396 media files and 17 content pages
+  are far inside that.
+- Nothing private goes into Sanity. Anything uploaded there is public at its file address, even before it is
+  published ([Sanity assets](https://www.sanity.io/docs/content-lake/assets)), and the free plan offers public datasets
+  only.
+- If Zeffy carries door sales, whoever sells at the door has a phone that its Tap to Pay app accepts: an iPhone XS or
+  later on iOS 17 or newer, or a recent Android phone, and not a tablet. Zeffy's page contradicts itself on which
+  Android phones still work, so the phone gets tested in the app, which checks its requirements during setup
+  ([Zeffy Tap to Pay](https://support.zeffy.com/app-setting-up-zeffy-tap-to-pay-ac2zt)).
+- Cloudflare keeps serving static files free on every plan, both on Pages
+  ([Cloudflare](https://developers.cloudflare.com/pages/functions/pricing/)) and as Workers static assets
+  ([Cloudflare](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)), and Cloudflare now
+  tells new projects to start with Workers ([Cloudflare](https://developers.cloudflare.com/pages/)).
+- Every account the site depends on, the payment services and apps included, belongs to the company and has a second
+  person who can get in, so nobody's absence locks the others out.
+- The repository is public from its first push, so nothing in it is secret. Credentials live in each service's own
+  settings or in a git-ignored file on the maintainer's computer, never in a file the repository tracks. Content and
+  photos live in Sanity, and records about people never enter the repository.
+
+## The current site
+
+It is WordPress 7.1.4 with Elementor 4.3.5 and Elementor Pro on the Astra theme, plus WooCommerce 10.9.4, Tickera and
+Jetpack. Ten plugins load on the homepage alone. It runs on nginx under EasyEngine 4.5.3 on a DigitalOcean droplet
+costing $40 a month, and Elementor Pro and Tickera renew every year.
+
+The domain is registered at GoDaddy and paid through 20 December 2027. Its nameservers are DigitalOcean's, so the DNS
+records live in DigitalOcean. Public lookups find the bare domain and www pointing at the droplet, www through an IPv6
+(AAAA) record as well, and no MX, TXT or DMARC records, so no email runs on the domain. The public contact address is
+a Gmail account. The droplet's security certificate comes from Let's Encrypt and expires on 18 January 2027.
+
+The sitemap lists 30 pages. 13 are cart, checkout, account or plugin pages, or leftovers such as a duplicated events
+page and a 2023 Classes page the menu no longer links to. The other 17, grouped by menu section, though the menu itself
+links neither Shop nor the class-photo page:
+
+| Menu | Pages |
+|---|---|
+| Home | Home |
+| Happenings | Upcoming events, Fusion Flight Festival, Community performances, Move with Us (company class) |
+| About AG | About us, Performers, Guest artists, Authentic: Movers Program, Repertory |
+| Support | Support AG, Why support AG, Become a Collaborator, Merchandise, Shop |
+| Authentic: Creations | Creations services, class photo orders (expected to be left behind) |
+
+WordPress counts 396 media files, 390 of them public: 381 images, 5 videos, 3 PDFs, all printed programs, and a Word
+document. WordPress's own count puts the PDFs at 4. More was uploaded in the first ten months of 2026 than in all of
+2025. The home, performers and guest artists pages also play YouTube videos behind their headers, which the media
+library does not hold.
+
+Events are announced mostly as flyer images, so dates, venues and ticket links sit inside pictures. On 2 November the
+events page announced Collections for March 2027 while linking to the 2026 tickets, and most of the homepage's images,
+the flyers included, had empty or missing alt text.
+
+Editing it is fiddly in ways the content lead described on 5 November. Text pasted from Word changes its fonts and
+spacing. Images placed in a row of columns come in at different sizes. Buttons cannot be placed where they are wanted,
+so they get drawn into Canva images instead. Past community performances have to be moved down the page by hand, and
+on a phone the three columns of upcoming events stack into a long scroll.
+
+Money moves through several systems. Tickera sells the company's own shows, a venue sells some (Collections on AXS),
+and some tickets go straight through Stripe. Donations arrive through a Stripe donation link and through Fractured
+Atlas, the company's fiscal sponsor, which keeps 8% of each gift
+([Fractured Atlas](https://fracturedatlas.zendesk.com/hc/en-us/articles/115001290913-Administrative-Fees)). Gifts
+through Fractured Atlas are tax-deductible to the extent permitted by law. Gifts through the Stripe link go to the
+company directly (*Inferred*), so they are not. A WooCommerce shop lists 25 products from $5 to $40, most with size
+and color options. Most merch goes out in person, as a thank-you for a donation, and the Authentic: Movers Program
+offers its classes on a donation basis. Sign-ups and orders already use Google Forms, and the site links three of
+them.
+
+In person, people pay by card, Venmo or PayPal. At a recent festival (*Inferred*: the 2026 Fusion Flight Festival), a
+single QR code led to a Linktree page listing card, Venmo, PayPal and other options, and the AG team found that far
+simpler than separate places for tickets, merch and gifts. Merch tables also take cash (*Inferred*).
+
+Colors are set in several places. Elementor holds the lavender as a site-wide color, but its own CSS types the color
+in directly 44 times and takes it from that setting only 33 times. The Astra theme and WooCommerce repeat it in styles
+of their own, and Elementor's four main color settings still hold their defaults. A change to the palette has to be
+made in more than one place, which is part of why the look is fiddly to change (*Inferred*).
+
+## The new site
+
+### How it fits together
+
+- An [Astro](https://astro.build) site, built into static files and served by Cloudflare.
+- Content lives in [Sanity](https://www.sanity.io). Editors work in Sanity Studio, which Sanity hosts. Publishing calls
+  a Cloudflare deploy hook, which rebuilds the site, and the change is live within minutes (*Inferred*: a minute or
+  two). The hook's web address is itself the credential, so it lives in Sanity's settings and never in the repository
+  ([Cloudflare](https://developers.cloudflare.com/workers/ci-cd/builds/deploy-hooks/)). The build reads published
+  content only, so drafts never reach the site.
+- A small scheduled job on Cloudflare rebuilds the site every night, so past events retire on time, and exports the
+  content to private storage in the company's Cloudflare account. If a night's run fails, two people hear about it
+  (*Inferred*: how is settled in the build).
+- Draft preview is the one part rendered on request. Sanity's draft previews need a page rendered at request time
+  ([Sanity](https://www.sanity.io/docs/astro/static-and-server-rendering)), so that page reads drafts with a token kept
+  in Cloudflare's settings and opens only for signed-in editors. The token lives only with the draft preview, never in
+  the build.
+- While it is built, the new site lives at the web address Cloudflare gives it, and the maintainer shares the link with
+  the AG team. A header rule that applies only to that address keeps it out of search engines
+  ([Cloudflare](https://developers.cloudflare.com/workers/static-assets/headers/)), so the rule never follows the site
+  onto authenticgrooves.com, which it takes over only at cutover.
+- [Zeffy](https://www.zeffy.com) handles tickets, merch, sign-ups and payments in person once it accepts the company:
+  tickets with QR e-tickets checked in by phone
+  ([Zeffy check-in](https://support.zeffy.com/checking-in-guests-the-day-of-your-event-scan-their-e-ticket-or-check-them-in-manually-using-the-check-in-manager-kpd21)),
+  the merch store with sizes, colors and stock
+  ([Zeffy store](https://support.zeffy.com/how-to-add-product-variants-sizes-colors-and-manage-inventory-ggsyq)), Tap
+  to Pay on a phone at the door and the merch table
+  ([Zeffy in person](https://support.zeffy.com/accept-in-person-payments-with-a-card-reader-or-a-qr-code-8n6vm)), and
+  registrations for classes and programs. Gifts move to it only once the company has its own 501(c)(3).
+- Until Zeffy is in place, interim services carry the money. None of them depends on WordPress, so the old site and
+  the new one can both link to them:
+  - tickets through Ticket Tailor, at about $0.85 a ticket plus card fees
+    ([Ticket Tailor](https://www.tickettailor.com/pricing)), with a door list and a free check-in app
+    ([Ticket Tailor](https://help.tickettailor.com/en/articles/1966803-how-to-download-and-invite-your-team-to-the-check-in-app));
+  - merch through Square Online, at 3.3% + 30¢ an online sale on its free plan
+    ([Square](https://squareup.com/us/en/online-store/plans)), once a test shows that the free plan stops a sold-out
+    size from being bought, because Square's pages disagree on that;
+  - payments in person through Square's free app, which takes cards by tapping a phone, at 2.6% + 15¢ a payment
+    ([Square](https://squareup.com/us/en/online-store/plans));
+  - gifts through Fractured Atlas.
+- A Stripe payment link can offer a dropdown, such as a size, and can stop after a set number of payments, but it
+  keeps no stock for each size and has no door list
+  ([Stripe](https://docs.stripe.com/payment-links/customize)), so it suits only a single-price item with no sizes.
+- The company owner opens each interim account in the company's name, with a second person who can get in.
+- The site links to these services. Zeffy can embed its forms in a website, but an embedded form leaves out the
+  campaign's description, images and logo
+  ([Zeffy embedding](https://support.zeffy.com/how-to-embed-your-zeffy-campaign-on-your-website-km0gv)), so embedding
+  the Zeffy store waits until after cutover, and happens only if the products' photos still show.
+- The maintainer gets a user login on the company's Zeffy account, which takes up to 50 users
+  ([Zeffy Tap to Pay](https://support.zeffy.com/app-setting-up-zeffy-tap-to-pay-ac2zt)). The site only links to or
+  embeds Zeffy's pages, so it needs no developer access.
+- A show that a venue sells links to the venue's ticketing.
+- DNS moves from DigitalOcean to Cloudflare, and then the domain's registration moves from GoDaddy to Cloudflare
+  Registrar, which charges only what the registry and ICANN charge
+  ([Cloudflare](https://www.cloudflare.com/learning/dns/what-is-cloudflare-registrar/)). A transfer can start only once
+  the domain's DNS is active on Cloudflare
+  ([Cloudflare](https://developers.cloudflare.com/registrar/get-started/transfer-domain-to-cloudflare/)).
+- Cloudflare Web Analytics counts visits and measures Core Web Vitals from real page views. It is free
+  ([Cloudflare](https://blog.cloudflare.com/free-privacy-first-analytics-for-a-better-web/)), sets no cookies and does
+  not fingerprint visitors ([Cloudflare](https://blog.cloudflare.com/web-analytics-vitals-explorer)), and rates each
+  vital against Google's thresholds
+  ([docs](https://developers.cloudflare.com/web-analytics/data-metrics/core-web-vitals/)). The new site adds its
+  snippet itself. The old site is measured only if it is routed through Cloudflare's proxy, because a snippet in
+  WordPress would be one more change to it. Web Analytics replaces Jetpack Stats, whose history stays behind with
+  WordPress (*Inferred*).
+- The code lives in a public GitHub repository belonging to an Authentic: Grooves organization, under the MIT License.
+  The company's name, logo, photographs and writing are not covered by it. The AG team agreed on 5 November 2026 to
+  publish the code under the MIT License, after the maintainer explained it, and the maintainer told them he would set
+  up the organization. The company's legal name for the copyright line is still to come.
+
+### What editors fill in
+
+Each kind of content is a form. The fields below are the requirement; their exact names are for the build.
+
+- **Event:** the date decides whether it is upcoming or past. Its form asks for:
+  - the title, and its kind: the company's own show, listed under Create, or a community performance at someone
+    else's event, listed under Collaborate;
+  - the start and end date and time, and the venue's name and address;
+  - a one-line summary and the description;
+  - a flyer image, with a short description for people who cannot see it (its alt text);
+  - an optional PDF program, with a short description of it;
+  - a ticket link, to Zeffy, an interim service or the venue, and the price in words, for example "$20, kids free";
+  - a box to mark it cancelled;
+  - a date until which it stays featured on the home page;
+  - an optional thank-you message and photos, shown once the event has happened.
+- **Class or program:** name, when it runs in plain words (for example "most Fridays, 6 to 7 pm"), where, who it is
+  for, a description, a sign-up link and an image. The company class and the Authentic: Movers Program come first.
+- **Person:** name, role (company member, guest artist or teacher), headshot, bio and display order.
+- **Work,** for the repertory: title, year, choreographers, description, video link and images.
+- **Supporter:** name, kind (sponsor, fund or give-back collaborator), logo, link, and how the give-back works,
+  including any promo code.
+- **Page:** title, web address, and sections chosen from a fixed set: text, image, gallery, carousel, video, button,
+  and lists of events, people or supporters.
+- **Site settings:** menu, footer text, contact email, social links, tagline, an optional announcement banner, and the
+  message shown when nothing is coming up.
+
+The page listing every way to pay or give is a page like any other, except that its web address,
+authenticgrooves.com/support, never changes, because printed QR codes lead to it.
+
+Every image an editor adds asks for alt text, whichever form it is on, and every PDF asks for a short description.
+
+### Look and feel
+
+The current identity carries over and gets applied consistently. Each color below is defined once and used by name.
+
+| Name | Hex | Used for |
+|---|---|---|
+| Black | `#000000` | Header and hero |
+| Aubergine | `#150E1F` | Menu bar |
+| Plum grey | `#584D66` | Body text |
+| Violet | `#6300E2` | Button text and accents |
+| Bright violet | `#8E43F0` | Mobile menu button |
+| Glow blue | `#4F7EC6` | Edge of the pill buttons |
+| Lavender | `#E0D1FF` | The signature: footer, buttons, tagline |
+| Lilac | `#CBB6F4` | Secondary tint |
+| Mist | `#F3F1F6` | Light sections |
+| White | `#FFFFFF` | Page background, and text on dark colors |
+
+Contrast, computed with the WCAG formula: plum grey on white 7.87:1, plum grey on lavender 5.52:1, violet on lavender
+5.60:1, violet on white 7.99:1, lavender on black 14.73:1, lavender on aubergine 13.22:1, and white on bright violet
+4.99:1. All of these clear the 4.5:1 that AA asks of body text. Glow blue on white is 4.09:1, so it stays decorative
+and never carries text. Mist carries body text comfortably, at 7.02:1 for plum grey and 7.12:1 for violet. Lilac falls
+just short, at 4.32:1 and 4.39:1, so text on lilac is either large, where AA asks only 3:1, or black, at 11.54:1.
+
+The site always shows its own colors, whatever a visitor's device is set to, light or dark, and declares itself
+light-only to browsers ([Chrome](https://developer.chrome.com/blog/auto-dark-theme)). Some phone browsers, Samsung
+Internet among them, may still darken it on their own (*Inferred*). The AG team agreed on 5 November 2026 that a dark
+version was not needed, and one can be added later.
+
+The current site sets body text and headings in Verdana, uses Cormorant italic for flourishes, and shows Montserrat on
+some pages. The new site moves to web fonts chosen to keep that feel: a wide, friendly, very legible sans-serif for
+text and headings, with Cormorant italic kept for flourishes (*Inferred*: the exact faces get picked by comparing
+candidates side by side). The fonts are openly licensed, served from the site itself, and limited to the weights in
+use, so they cost nothing and do not slow pages down.
+
+The rest of the look is rebuilt carefully: one set of type sizes, spacing and components (buttons, event cards, page
+headers), defined once, used everywhere and designed for a phone first.
+
+On a phone, what is coming up appears near the top as a short list, each item leading to its details. The header and
+menu stay within reach as the visitor scrolls, without ever hiding whatever a keyboard user has moved to
+([W3C](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)).
+
+The home, performers and guest artists pages keep their background videos: muted and short, starting from a still
+image, with a pause button, and loaded so that they do not hold up the page. They play from YouTube today, so the
+original files come from whoever made them or runs the company's YouTube channel. The site serves short clips of its
+own in a way an iPhone can play, because Safari needs video sent in pieces, which Cloudflare's static files do not do
+by themselves ([Cloudflare](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)).
+Performers and the repertory appear in carousels that a visitor can swipe on a phone or step through with a keyboard.
+
+The black header with the AG logo carries over, along with the "Create ~ Collaborate ~ Connect" tagline and the menu
+built on it, where Create holds the company's own shows, Collaborate its community performances and Connect its
+classes. So do the lavender pill buttons with their blue glow, photographs of the dancers, and the colon naming
+pattern of Authentic: Grooves and Authentic: Movers.
+
+### Editing
+
+Editors work in two places: Sanity for anything people read, and the payment services, Zeffy once it is in place and
+the interim services until then, for anything involving money or names. When a show sells tickets, the editor sets it
+up in the ticket service and pastes its link into the event in Sanity. Canva stays the tool for flyers, for anyone who
+wants one.
+
+Editors can see a draft on the site before publishing it, through a draft preview that only signed-in editors can
+open.
+
+Text pasted from Word or Google Docs keeps its headings, bold, italics, lists and links, and loses its fonts, sizes
+and spacing. A December 2024 bug report about pasting from Word on the web, which lost bold and italics, was closed
+as fixed in November 2025 ([Sanity](https://github.com/sanity-io/sanity/issues/8064)). The content lead's first test
+still pastes from her own Word document, noting which Word she uses.
+
+Images placed side by side always come out the same size, because the site sizes and crops them itself. An editor can
+mark the part of a photo that has to stay in view, and every crop the site makes keeps it.
+
+Buttons are real buttons. The editor adds a button section, types the words and picks where it leads, and the site
+draws the lavender pill beside or below whatever it belongs to. Screen readers and search engines can read a real
+button, which they cannot do with one drawn into a picture.
+
+Anything that asks for gifts or mentions Fractured Atlas uses Fractured Atlas's standard wording, and goes to
+Fractured Atlas for approval at least five business days before it goes up.
+
+Nothing private goes into Sanity, because anything uploaded there can be seen by anyone who has its web address, even
+before it is published.
+
+The free plan has two roles, administrator and viewer, so every editor is an administrator who could delete anything.
+A guest, such as a visiting artist with an event to announce, therefore sends the details to the content lead, who
+posts them. That differs from what the maintainer first suggested to the AG team on 5 November, a login of the guest's
+own. The nightly export is the protection against mistakes: at most a day's work can be lost, and the maintainer
+restores it.
+
+## Moving across
+
+### Capturing the current content
+
+The content lead picks a freeze date, no later than Friday 20 November 2026. Until then she edits the old site as
+usual. After it she makes only urgent changes there, such as a new event or a correction, and nothing has to be
+entered twice: the maintainer's last pass before cutover carries those changes across.
+
+On the freeze date the maintainer copies the old site's public content, the way a visitor sees it, together with the
+lists of pages, media and products that WordPress publishes for other software to read. WordPress's own export tool is
+not used. The 2 November survey already copied the text of every page.
+
+Media comes from the maintainer's own download of the media library at full resolution, since the pages only show
+resized copies. The download takes the media library's year and month folders and leaves out the folders plugins keep
+beside them, which can hold form attachments and order files. Photos used on any public page are kept for import,
+background images included. The rest go into an archive on the maintainer's computer and are not imported.
+
+Which pages come across is settled page by page when the content moves. The maintainer goes through each old page with
+the AG team, and each one is ported and published, ported but held back as an unpublished draft until it is updated,
+or left behind. Authentic: Creations and the class-photo page are expected to be left behind, and so are the cart,
+checkout, account and leftover pages, which the payment services replace. Photos used only on pages left behind stay
+in the archive.
+
+The import matches every item to its old web address, so nothing comes across twice, and it skips anything an editor
+has already changed in Sanity. A held-back page's old web address redirects to the nearest new page until the page is
+published, and leads to the page itself after that.
+
+Just before cutover, the last pass compares the old site with the freeze copy, using the dates WordPress's public
+lists give each page and file, and brings across whatever changed, with photos taken at full resolution from the
+media library's own list.
+
+The copy, the photo archive, the pages left behind and the list of every old web address with its new home stay on
+the maintainer's computer and are never committed. The list becomes the redirect map.
+
+Order histories, attendee lists and form entries are records about people. At cutover the maintainer exports them from
+WordPress onto his own computer, together with the final backup of the old site, and gives the company owner the one
+backup copy of both. They never enter this repository or the agent's workspace. Stripe and Fractured Atlas keep their
+own records.
+
+### Building alongside, then cutting over
+
+- The old site keeps serving authenticgrooves.com while the new one is built at its preview address. The two are not
+  meant to run side by side for long. At the AG team's meeting on 5 November 2026, the maintainer set a goal of a new
+  site ready and working by December 2026, and the AG team's first thought was to have it live for Previews & Pairings
+  on 9 and 10 January 2027, where they would like to announce it.
+- Previews & Pairings never depends on the new site. The maintainer suggests a cut-off of Friday 18 December 2026, for
+  the AG team to agree by Friday 20 November 2026. If the new site cannot cut over by the cut-off, the show runs on the
+  old site, linking to wherever its tickets sell, and cutover follows the show.
+- Previews & Pairings sells outside WordPress: on Zeffy if Zeffy has said yes before its tickets go on sale, and
+  otherwise on Ticket Tailor, without switching service once sales have started. Selling it through Tickera would mean
+  cutting over after the show.
+- A launch set has to be ready by the cut-off: the home page, the Create, Collaborate and Connect pages, the
+  pay-or-give page, about, merch and contact. Every other page the AG team keeps is published at cutover if it is
+  ready, and otherwise waits as an unpublished draft, its old web address redirecting to the nearest new page.
+- DNS moves to Cloudflare first, with the records copied across from DigitalOcean, and the old site carries on
+  unchanged behind it. Cutover then attaches the new site to authenticgrooves.com and www in Cloudflare. Rolling back
+  removes them again and restores the old server's records, whose values are written down beforehand (*Inferred*: the
+  rehearsal before cutover confirms the switching steps, though not WordPress itself, which only works at its own
+  address).
+- Tickets and merch can move to Zeffy or the interim services before the website does, because the old site can link
+  to them too. By cutover nothing sells through WordPress, and the WooCommerce shop is closed.
+- No cutover happens while a show still sells or checks in through Tickera, because Tickera needs the old site at the
+  domain.
+- At cutover, every old web address redirects permanently to its new home. Pages go to their new pages, products and
+  product categories to the store, events to their new page or the events list, the PDF programs to wherever they now
+  live, and pages left behind to the nearest new page.
+- Right after the switch, the maintainer follows a written checklist to export the records about people from WordPress
+  and take a final backup of the old site. He waits out the old records' caching time first (*Inferred*: lowered to
+  five minutes a day ahead), and reaches the old site's admin through a hosts-file entry on his own computer, since the
+  domain no longer leads there.
+- The droplet stays up, untouched, as the rollback window. After a December cutover it stays until Monday
+  11 January 2027, after Previews & Pairings and a week before its security certificate expires on 18 January 2027,
+  because the certificate cannot renew once the domain points elsewhere (*Inferred*). After a cutover that follows the
+  show, the window is about a week. The droplet serves rollback only: WordPress builds its links from its configured
+  web address, so it cannot be browsed properly at any other one.
+- Tickera's check-in app keys are deleted once the last show sold through Tickera is over, and any unused key sooner.
+- After the rollback window, the Elementor Pro and Tickera renewals are cancelled, the Stripe and PayPal keys and
+  webhooks the old plugins used are revoked, the droplet is deleted, and the DigitalOcean DNS zone is removed. The
+  domain's registration then moves to Cloudflare, and the GoDaddy account closes once the transfer completes.
+  Fractured Atlas stays, and so do the interim services until Zeffy replaces them.
+
+### When the company's own 501(c)(3) arrives
+
+That change is an epic of its own, because nobody can date it. When the determination letter arrives:
+
+- Gifts move from Fractured Atlas to Zeffy, with tax receipts in the company's name, and the Fractured Atlas link
+  retires once nothing still depends on it. Anyone giving monthly through Fractured Atlas or the Stripe donation link
+  is asked to start again on Zeffy, because a running monthly gift cannot be moved from another platform
+  ([Zeffy](https://support.zeffy.com/importing-recurring-payments-and-donations-376se)).
+- The site's wording on tax-deductible gifts changes to match.
+- Gifts that come with merch, donation-based classes and tickets to fundraisers get receipts in the company's name for
+  the amount above the value of what the donor receives, which Zeffy can issue for tickets and store items
+  ([Zeffy](https://support.zeffy.com/automatic-tax-receipts-for-tickets-memberships-and-items-c2e7n)). Above $75, the
+  company also tells the donor that value in writing
+  ([IRS](https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-quid-pro-quo-contributions)).
+- Google Workspace for Nonprofits becomes possible.
+- If the nonprofit is a new legal entity with its own EIN, Zeffy and other services set up under the LLC may have to be
+  set up again, and the copyright line may change (*Inferred*).
+
+## What it costs
+
+| | Today | New site |
+|---|---|---|
+| Hosting | $480 a year for the droplet | $0 |
+| Site software | Elementor Pro and Tickera renewals | $0. Astro is open source, and Sanity is on its free plan |
+| Card payments | Stripe's standard 2.9% + 30¢ ([Stripe](https://stripe.com/pricing)), so a $25 ticket loses $1.03 | $0 on Zeffy once it accepts the company. Until then, about $0.85 a ticket on Ticket Tailor plus card fees, 3.3% + 30¢ an online sale on Square Online, and 2.6% + 15¢ in person through Square's app |
+| Donations | 8% to Fractured Atlas, card fees on the Stripe link | 8% to Fractured Atlas until the company's own 501(c)(3), then $0 on Zeffy. Whether the Stripe link stays is open question 4 |
+| Email | Gmail | $0 for forwarding through Cloudflare. Google Workspace for Nonprofits, also $0, needs the company's own 501(c)(3). Sending through Cloudflare needs its $5-a-month plan |
+| DNS | DigitalOcean | $0 on Cloudflare |
+| Analytics | Jetpack Stats | $0 on Cloudflare Web Analytics |
+| Domain | GoDaddy renewal | Cloudflare Registrar, at the registry's price |
+
+## Trade-offs accepted
+
+Zeffy's checkout pre-fills an optional tip to Zeffy, which buyers can lower to $0. Zeffy puts the share who leave one
+at around 60% in one article ([Zeffy](https://support.zeffy.com/zeffy-really-is-free-no-fees-no-catch-4zjir)) and at
+two in three on its pricing page ([Zeffy pricing](https://www.zeffy.com/home/free-online-fundraising-platform)). The
+company still receives every dollar when the Zeffy account is its own. The same article says that in rare cases, where
+large card sums bring few tips, Zeffy may set a temporary limit on card payments while still taking larger gifts by
+bank transfer. The maintainer accepted the tip on 2 November 2026. The AG team heard it explained on 5 November 2026
+and called Zeffy "a go", provided the nonprofit side is simple.
+
+The layout lives in code. Content changes belong to the editors. A new kind of page, or a change to the design, is a
+code change for the maintainer working with an agent.
+
+### Ruled out
+
+- React with Vite, the starting stack in this repository's `stack` skill, builds an app that renders content in the
+  browser with JavaScript. Astro renders the content to plain HTML when the site is built, which suits the speed and
+  search requirements of a content site, and it can still use TypeScript and React for any piece that needs to be
+  interactive ([Astro](https://docs.astro.build/en/concepts/why-astro/)).
+- Squarespace costs $19 to $99 a month on annual billing ([Squarespace](https://www.squarespace.com/pricing)). Its own
+  donations and store charge card fees on top of that, and editors would be back to arranging layouts.
+- EmDash, Cloudflare's CMS built on Astro, reached 1.0 on 28 September 2026
+  ([Cloudflare](https://blog.cloudflare.com/emdash-cms-plugin-registry/)). On Cloudflare, its sandboxed plugins need
+  Dynamic Workers, which only paid Workers accounts get, from $5 a month
+  ([Cloudflare](https://developers.cloudflare.com/dynamic-workers/pricing/)). It also runs as a live app with a database
+  that has to be upgraded and backed up (*Inferred*). It is the fallback if the content lead's Sanity test fails, and
+  due another look in late 2027.
+- WordPress without Elementor keeps the plugin updates that break the site.
+- Git-based editors such as [Pages CMS](https://pagescms.org) keep the content inside the repository. This repository
+  is public, so drafts and photos would be public the moment they were saved, and the repository would carry the whole
+  media library.
+- Zeffy through Fractured Atlas. Fractured Atlas's sponsorship cannot take ticket, class or merch money, and its
+  projects may not open services in its name.
+- Ticket Tailor, at about $0.85 a ticket, with half off for registered charities and discounts for other
+  not-for-profits ([Ticket Tailor](https://www.tickettailor.com/pricing)), and Square Online, at 3.3% + 30¢ an online
+  sale on its free plan ([Square](https://squareup.com/us/en/online-store/plans)), both work, and stay as the interim
+  until Zeffy is in place. As the long-term answer they lose to Zeffy, which does the same jobs for $0.
+
+## Risks
+
+- The content lead may find Sanity Studio no easier than Elementor, which would sink the design. She tries it on a
+  real event before anything else is built on it. If it fails her, EmDash gets the same test on the same Astro site
+  within a week, and cutover moves past Previews & Pairings.
+- Zeffy may not count the company as a nonprofit, or may take it only through another organization's 501(c)(3), which
+  would put every payment, tickets and merch included, through that organization's bank account. The interim services
+  carry tickets, merch and payments in person meanwhile, at their own fees.
+- The December target runs into the holidays and the run-up to Previews & Pairings. The cut-off date and the launch
+  set protect the show.
+- There is one part-time maintainer. Static hosting keeps the running work near zero, a second person can get into
+  every account, and this repository's documents carry the reasoning for whoever comes next.
+- Free plans change. Sanity content can be exported and the site only links to its payment services, so either can be
+  swapped, at the cost of rebuilding that part.
+- One company touches most of the stack. Cloudflare hosts the site and runs its DNS and analytics, will hold the
+  domain's registration, and since 16 January 2026 has also employed the Astro team, though Astro stays open source
+  under the MIT License ([Cloudflare](https://blog.cloudflare.com/astro-joins-cloudflare)).
+- Stale content does not go away. Past events retire themselves, but somebody still has to post the next show.
+
+## Open questions
+
+1. Email. Cloudflare Email Routing forwards incoming mail to the Gmail inbox for free, but sending as the domain
+   through Cloudflare needs its $5-a-month Workers plan
+   ([Cloudflare](https://developers.cloudflare.com/email-service/platform/pricing/)). Google Workspace for Nonprofits
+   gives real @authenticgrooves.com mailboxes that send and receive, free for eligible nonprofits
+   ([Google](https://support.google.com/a/answer/2858465?hl=en)), but only once the company has its own 501(c)(3),
+   because fiscally sponsored groups without one are not eligible
+   ([Google](https://support.google.com/nonprofits/answer/3215869)). Which one? For the AG team.
+2. What is the company's legal name, for the copyright line in the code's license? The AG team agreed on
+   5 November 2026 to publish the code under the MIT License. For the AG team.
+3. Is there an original file of the AG logo from whoever designed it, ideally one that scales to any size without
+   blurring (a vector file, such as .svg, .ai or .eps)? If not, the largest version on the old site is used. For the
+   AG team.
+4. Does any grant, or any gift that repeats every month, run through Fractured Atlas or the Stripe donation link? Until
+   the company's own 501(c)(3) arrives, should gifts go only through Fractured Atlas, which makes them tax-deductible to
+   the extent permitted by law and keeps 8%, or directly to the company as well, which is not deductible and costs card
+   fees? And does the Stripe donation link stay? For the AG team.
+5. Previews & Pairings on 9 and 10 January 2027: when do its tickets go on sale? It sells on Zeffy if Zeffy has said
+   yes by then, and otherwise on Ticket Tailor. Selling it through Tickera would mean cutting over after the show. And
+   will a venue sell the tickets for Collections on 21 March 2027, as AXS did in 2026? For the AG team, by Friday
+   20 November 2026.
+6. Will Zeffy take the company as it is now, counting the LLC as a nonprofit? The company owner finds out by opening a
+   free Zeffy account, describing the company accurately as an LLC working toward 501(c)(3) status, entering bank
+   details only into Zeffy, and asking Zeffy in writing if its verification does not settle it. If Zeffy says no, is
+   another organization's 501(c)(3) worth using, knowing that every payment would go to that organization's bank
+   account, and how would the account move once the company's own nonprofit exists? Fractured Atlas cannot be that
+   organization. For the AG team, with Zeffy and the lawyer, by Friday 20 November 2026.
+7. Who, besides the maintainer, can get into each account: GitHub, Cloudflare, Sanity, Zeffy, the interim services and
+   payment apps, GoDaddy until the transfer, and Google Search Console? For the AG team.
+8. How should the merch table, the donation-based classes and tickets to fundraisers work now? Through Fractured
+   Atlas, a gift that comes with merch needs Fractured Atlas's partially deductible wording and a report of the item's
+   value to the donor and to Fractured Atlas. Paid to the company, merch and class fees are sales. Once the company has
+   its own 501(c)(3), its own receipts must show the deductible amount, with a written statement above $75. For the
+   lawyer, before Previews & Pairings.
+9. Do the company's own requests for donations need registration with the Colorado Secretary of State, which most
+   charities asking for donations in Colorado must have
+   ([Colorado](https://www.coloradosos.gov/pubs/charities/instructions/charity/registration.html))? And does merch, sold
+   in person included, need state and Denver sales tax licences (*Inferred*)? Zeffy adds sales tax at whatever rate the
+   company enters ([Zeffy](https://support.zeffy.com/add-taxes-to-ticket-price-store-items-or-auction-items-epdqq)).
+   For the lawyer and whoever does the company's books, now.
+10. Is Friday 18 December 2026 the cut-off for cutting over before Previews & Pairings? For the AG team, by Friday
+    20 November 2026.
+
+## Sources
+
+Prices and plan limits were checked on 2 November 2026, and the rules added after the AG team's meeting were checked
+on 5 November 2026. They change often. Content from the linked sources was rephrased for compliance with licensing
+restrictions.
