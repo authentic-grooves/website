@@ -6,4 +6,5 @@ it.
 
 Say what you found, where, and how to reproduce it. We aim to acknowledge a report within a week.
 
-Payments, tickets and donations run on Zeffy rather than on this site. A problem with Zeffy itself goes to Zeffy.
+Payments, tickets and donations run on services outside this site, such as Zeffy and Fractured Atlas. A problem with
+one of those services goes to that service.
