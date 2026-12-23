@@ -2,7 +2,9 @@
 
 Date: 5 November 2026
 
-Status: Accepted
+Status: Accepted. Superseded in part on 22 December 2026 by
+[decision record 0004](0004-both-sites-side-by-side.md), which drops the cut-off, and with it the dated choice of a
+design direction and the go or no-go named under Consequences.
 
 ## Context
 

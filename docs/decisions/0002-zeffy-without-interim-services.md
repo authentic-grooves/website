@@ -2,7 +2,10 @@
 
 Date: 5 November 2026
 
-Status: Accepted
+Status: Accepted. Superseded in part on 22 December 2026 by
+[decision record 0004](0004-both-sites-side-by-side.md), which drops the dates for Zeffy's answer and for choosing an
+alternative, the three paths for Previews & Pairings and the consequence that cutover can wait on Zeffy, and widens
+the rule that no later show goes on sale through Tickera to registrations.
 
 ## Context
 

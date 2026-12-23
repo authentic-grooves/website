@@ -3,36 +3,37 @@
 Status: Proposed
 
 The epic replaces the WordPress site at authenticgrooves.com with the site [docs/design.md](../../design.md)
-describes. The new site is built while the old one keeps running, and the two are not meant to overlap for long.
-Cutover follows as soon as the content lead, the company owner and the maintainer agree the new site is ready.
+describes. The new site is built while the old one keeps running, and the two run side by side until cutover, the new
+one public at redesign.authenticgrooves.com once increment 3 lands
+([decision record 0004](../../decisions/0004-both-sites-side-by-side.md)).
 
-At the AG team's meeting on 5 November 2026, the maintainer set a goal of a new site ready and working by December
-2026, and the AG team's first thought was to have it live for Previews & Pairings on 9 and 10 January 2027. The
-maintainer suggests a cut-off of Friday 18 December 2026, for the AG team to agree by Friday 20 November 2026. On
-Friday 11 December 2026 the maintainer and the AG team decide go or no-go: if the launch set will not be ready by the
-cut-off, cutover moves past the show.
+At the AG team's meeting on 5 November 2026, the maintainer set a goal of a new site ready by December 2026, and the
+plan then suggested a cut-off of Friday 18 December 2026. Nothing was built by the cut-off. On 22 December 2026 the
+maintainer reported that the AG team was fine with the dates passing, and the cut-off was dropped. Previews &
+Pairings, on 9 and 10 January 2027, takes free registrations through Tickera on the old site and sells no tickets, and
+the AG team may announce the new site there. No later show uses Tickera.
 
-Previews & Pairings takes one of three paths
-([decision record 0002](../../decisions/0002-zeffy-without-interim-services.md)):
-
-1. Zeffy, the ideal: Zeffy is live before the show's tickets go on sale, and cutover can come before the show.
-2. An alternative, the backup: Zeffy has said no, or not answered, by Friday 20 November 2026, the maintainer and the
-   AG team choose an alternative by Friday 4 December 2026, and it is ready before the tickets go on sale.
-3. The old site, the worst case: the show sells through Tickera, as shows do now, and cutover follows the show. No
-   later show goes on sale through Tickera.
+Cutover comes once all of these hold: the launch set is published; the content lead, the company owner and the
+maintainer agree the new site is ready; no show is taking sales or registrations or checking people in through
+Tickera, which rules out anything before Previews & Pairings is over; and it is not the final week of any show's
+ticket sales, whoever sells them.
 
 Moving to the company's own 501(c)(3), once it arrives, is not part of this epic. It gets an epic of its own, and the
 design describes what changes then ([decision record 0001](../../decisions/0001-not-yet-a-501c3.md)).
 
-Each "Needs from you" item starts with the person it asks: the maintainer, the content lead, the company owner, or the
-AG team, which means all three people who edit the site. Anyone looking for their own tasks can search for their role.
-The agent means the AI agent the maintainer builds with. Create, Collaborate and Connect are the three parts of the
-site that its tagline names: the company's own shows, its community performances, and its classes. Cutover is the
-moment authenticgrooves.com switches to the new site, and the cut-off is the last date for doing that before the show.
-The preview site is the new site at the address Cloudflare gives it, and draft preview is the page that shows signed-in
-editors their unpublished changes. The launch set is the pages that must be ready by the cut-off: the home page, the
-Create, Collaborate and Connect pages, the pay-or-give page, about, merch and contact. The code increments are 1, 5, 6
-and 7.
+Each "Needs from you" item, and each item under "Now", starts with the person it asks: the maintainer, the content
+lead, the company owner, or the AG team, which means all three people who edit the site. Anyone looking for their own
+tasks can search for their role. The agent means the AI agent the maintainer builds with. Create, Collaborate and
+Connect are the three parts of the site that its tagline names: the company's own shows, its community performances,
+and its classes. Cutover is the moment authenticgrooves.com switches to the new site. The DNS move is increment 3,
+which puts the domain's DNS on Cloudflare. The preview site is the new site before cutover: at its workers.dev address,
+the address Cloudflare gives it, from increment 1, and also at redesign.authenticgrooves.com once the DNS move lands.
+After cutover the workers.dev addresses stay, kept out of search engines. The new-site banner is a fixed banner in
+the preview site's layout, separate from the editors' announcement banner, that says it is the new site in progress
+and links to authenticgrooves.com. Draft preview is the page that shows signed-in editors their unpublished changes.
+The launch set is the pages that must be published before cutover: the home page, the Create, Collaborate and Connect
+pages, the pay-or-give page, about, merch and contact. The code increments are 1, 5, 6 and 7, and increment 9's
+redirect file is code too.
 
 ## Increments
 
@@ -49,16 +50,44 @@ and 7.
 - [ ] 11. Old site retired
 - [ ] 12. Email at the domain
 
-Increments 2, 3 and 4 run alongside the code increments and are best done in November. Increment 4 starts on the
-content lead's freeze date, which may come as early as the week of 9 November 2026, and increments 6 and 7 import from
-its copy. Increment 5's mock-ups live on the maintainer's computer, so they can start that week too, before
-increment 1 is done. Increment 8 lands whenever Zeffy says yes, alongside whatever else is under way, and is replanned
-around the alternative if Zeffy says no. Increment 12 can land any time after increment 3, once the AG team has
-chosen.
+Increments 2, 3 and 4 run alongside the code increments. Increment 3 lands either by Monday 4 January 2027, so the AG
+team can give redesign.authenticgrooves.com at Previews & Pairings, or after Sunday 10 January 2027, and not in the
+five days before the show. The content is frozen, so increment 4 can start now, and increments 6 and 7 import from its
+copy. Increment 5's mock-ups live on the maintainer's computer, so they can start before increment 1 is done.
+Increment 8's setup can start now, though nothing in it takes money before Zeffy's yes in writing, and its tickets
+have to be ready before the next show that sells them goes on sale. Increment 12 can land any time after increment 3,
+once the AG team has chosen.
+
+## Now
+
+These need doing whatever else is under way, most of them before Previews & Pairings.
+
+- Content lead: on the old site's Why Support AG page (/support/), drop the words "Tax Deductible" from the "Tax
+  Deductible Donation" button, which leads to the Stripe donation link, or point it at Fractured Atlas, whose button
+  is on the separate Support AG page (/support-ag/). It was unchanged on 22 December 2026.
+- Content lead: on the old site's events page, replace or remove the "Collections Tix HERE" link, which on
+  22 December 2026 still led to AXS's page for Collections 2026.
+- Maintainer: delete the unused Tickera check-in keys, in Tickera's settings in WordPress, keeping the one the door
+  phone uses for Previews & Pairings until after the show (*Inferred*: if the door checks people in with Tickera's
+  app). The keys let an app read ticket buyers' details.
+- Company owner: sends Zeffy the written question in design open question 6, from the Zeffy account she owns, with
+  the maintainer, who has full access to it as a user, drafting it if she wants. No answer within three weeks counts
+  as a no.
+- AG team: who sells the tickets for Collections, on 21 March 2027, and when they go on sale (design open question 5).
+- AG team: whether a merch table runs at Previews & Pairings. If one does and the lawyer has not answered, the content
+  lead tells whoever runs it that merch is sold at a price and gifts go through Fractured Atlas.
+- AG team: whether and how to announce the new site at Previews & Pairings, decided by Monday 4 January 2027. It is
+  announced as coming, with redesign.authenticgrooves.com only if increment 3 has landed, and never with the
+  workers.dev address.
+- Maintainer: the Elementor Pro and Tickera renewal dates, recorded in the prerequisites, and a decision with the AG
+  team on whether to renew each or let it lapse. Tickera serves nothing after Previews & Pairings.
+- Maintainer: in Sanity's Manage, whether the project sits in an Authentic: Grooves organization, moving it into one if
+  not, and when the Growth trial ends, recorded in the prerequisites.
 
 ## Prerequisites
 
-Checked on 2 November 2026, and updated on 5 November 2026 after the AG team's meeting and the maintainer's read.
+Checked on 2 November 2026, updated on 5 November 2026 after the AG team's meeting and the maintainer's read, and
+on 22 December 2026 after the maintainer set up the accounts.
 
 | Prerequisite | Needed by | State |
 |---|---|---|
@@ -66,53 +95,49 @@ Checked on 2 November 2026, and updated on 5 November 2026 after the AG team's m
 | Node.js and npm | 1 | Installed, Node 24.12.0 and npm 11.6.2 |
 | This repository's commit email set to the GitHub noreply address | 1 | Done |
 | The AG team agrees to publish the code under the MIT License | 1 | Agreed on 5 November 2026. The company's legal name for the copyright line is still to come (design open question 2) |
-| A GitHub organization for Authentic: Grooves, with two owners | 1 | Not created. The maintainer told the AG team he would create it, and a second owner comes from the AG team |
-| A public repository in that organization, with push protection and private vulnerability reporting turned on | 1 | Not created. Push protection is off by default for a repository |
-| A Cloudflare account belonging to the company, with the maintainer as administrator and a second person. It will hold the site, the domain's DNS and, later, its registration | 1 | Not created |
-| A Sanity account and project | 1 | Not created |
-| A second person who can get into each account: GitHub, Cloudflare, Sanity, Zeffy and any payment app, GoDaddy and Google Search Console | 1, 3, 8, 10 | Not decided. Design open question 7 |
-| The maintainer deletes unused Tickera check-in keys, in Tickera's settings in WordPress. The keys let an app read ticket buyers' details | Now | Not done |
-| The content lead fixes the "Tax Deductible Donation" button on the old site's Why Support AG page (/support/). It leads to the Stripe donation link, not to Fractured Atlas, whose button is on the separate Support AG page (/support-ag/). She points it at Fractured Atlas or drops the words "Tax Deductible" | Now | Not done |
-| When the tickets for Previews & Pairings go on sale | Now | Not answered. Last season's went on sale through Tickera on 9 December 2025. Design open question 5 |
+| A GitHub organization for Authentic: Grooves, with two owners | 1 | Created by 22 December 2026 as `authentic-grooves`, with the maintainer as owner. The second owner, from the AG team, is added during increment 1 |
+| A public repository in that organization, with push protection and private vulnerability reporting turned on | 1 | Created on 22 December 2026 as `authentic-grooves/website`, public and empty, with both turned on. This checkout's `origin` points at it, and nothing has been pushed |
+| A Cloudflare account belonging to the company, with the maintainer as administrator and a second person. It will hold the site, the domain's DNS and, later, its registration | 1 | Created by 22 December 2026: a separate Authentic: Grooves account under the maintainer's login, with the workers.dev subdomain `authentic-grooves`. It belongs to the company once a second Super Administrator from the AG team is added, during increment 1 |
+| A Sanity organization and project | 1 | Created by 22 December 2026: project `lqlc3564`, with its dataset `production`, which is public. Whether the project sits in an Authentic: Grooves organization is not yet confirmed (see Now). Sanity starts every new project on a Growth trial, whose end date is not recorded. Every editor is invited as Administrator, because other roles become Viewer when the trial ends ([Sanity](https://www.sanity.io/docs/growth-plan-trial)), and nothing in this epic relies on the trial's extra features |
+| A second person who can get into each account: GitHub, Cloudflare, Sanity, Zeffy and any payment app, GoDaddy and Google Search Console | 1, 3, 8, 10 | Not added yet. GitHub, Cloudflare and Sanity get theirs during increment 1. Design open question 7 |
 | Access to the Stripe and PayPal dashboards | 2, 11 | Not checked |
-| The AG team's agreement to the cut-off | 2, 9 | Suggested by the maintainer: Friday 18 December 2026, for agreement by Friday 20 November 2026. Design open question 10 |
 | The GoDaddy login for the domain works | 3, 11 | Not checked. Check it early, because increment 3 cannot start without it |
-| The full DNS zone as DigitalOcean lists it | 3 | Not exported. Public lookups show A records for the bare domain and www, and an IPv6 (AAAA) record for www, all pointing at the droplet |
+| The full DNS zone as DigitalOcean lists it | 3 | Not exported. Public lookups on 22 December 2026 showed DigitalOcean's nameservers still in charge, A records for the bare domain and www, an IPv6 (AAAA) record for www, all pointing at the droplet, no CAA records, and nothing at redesign.authenticgrooves.com |
+| How the droplet renews its certificate | 3 | Not checked. A renewal through DigitalOcean's DNS would stop working once the nameservers move |
 | DNSSEC off for the domain | 3 | Off. The registry reports no signed delegation |
-| The content lead's freeze date | 4 | Not set. She hoped to finish her updates over the weekend after the meeting, and the maintainer offered up to two weeks, so it may come as early as the week of 9 November 2026 and no later than Friday 20 November 2026 |
+| The old site's content frozen | 4 | Frozen by 22 December 2026. Only urgent changes go there |
 | WordPress administrator access | 4, 10 | The maintainer has it |
-| File access to the droplet, such as SSH or SFTP, for the media download and the final backup | 4, 10 | Not checked |
+| File access to the droplet, such as SSH or SFTP, for the media download, the certificate check and the final backup | 3, 4, 10 | Not checked |
 | A folder on the maintainer's computer, outside this repository, for the copy, the photo archive and the pages left behind, which the agent may read | 4 | Not set up |
 | A separate folder on the maintainer's computer for the records about people and the final backup, which the agent never reads, with its one backup copy held by the company owner | 10 | Not set up |
-| Zeffy's answer on taking the company as an LLC, from the free account the company owner opens, with the EIN and bank account entered straight into Zeffy, which verifies the account with them | 8 | Being opened. The maintainer expects the answer within a week of 5 November 2026. It is due by Friday 20 November 2026, and no answer by then counts as a no. Design open question 6 |
-| The choice of an alternative, if Zeffy says no, has not answered, or takes the company only through another organization's 501(c)(3) and the AG team holds off | 8 | Due by Friday 4 December 2026, if needed. Design open question 6 |
-| The lawyer's answers on merch given for gifts, and on Colorado registration and sales tax | 8 | Not asked. Needed before the store opens and before Previews & Pairings. Design open questions 8 and 9 |
-| The Elementor Pro and Tickera renewal dates | 9, 11 | Not recorded. A cutover after the show could cross them |
-| Fractured Atlas's approval of the new site's wording about gifts | 9 | Due at least five business days before cutover: sent by Friday 11 December 2026 for an 18 December cutover |
+| Zeffy's yes in writing that it takes the company as an LLC working toward 501(c)(3) status | 8 | The account was set up by 22 December 2026, as an organization working toward 501(c)(3) status, and its bank and identity check said it could accept payments. It has no campaign yet. Whether its setup described the company as an LLC is not confirmed, so the written question is still to be sent (see Now). No campaign takes money before a yes. Design open question 6 |
+| The choice of an alternative, if Zeffy says it cannot take the company, has not answered within three weeks of the question, or takes it only through another organization's 501(c)(3) and the AG team holds off | 8 | Not needed unless one of those happens. Design open question 6 |
+| Who sells the tickets for Collections, on 21 March 2027, and when they go on sale | 8 | Not answered (see Now). Design open question 5 |
+| The lawyer's answers on merch given for gifts, and on Colorado registration and sales tax | 8 | Not asked. Needed before the store opens and before the next merch table. Design open questions 8 and 9 |
+| The Elementor Pro and Tickera renewal dates | 9, 11 | Not recorded (see Now). If cutover has not happened by the first of them, the freeze is decided again |
+| Fractured Atlas's approval of the new site's wording about gifts | 7 | Due at least five business days before the giving pages are published on the preview site, which is public |
 
 ## If something never arrives
 
-- If Zeffy says no, has not answered by Friday 20 November 2026, or takes the company only through another
-  organization's 501(c)(3) and the AG team holds off, the maintainer and the AG team choose an alternative by Friday
-  4 December 2026, with Ticket Tailor and Square as the first candidates, and increment 8 is replanned around it.
-  Previews & Pairings sells on the alternative if it is ready before the show's tickets go on sale, and otherwise
-  through Tickera on the old site, with cutover after the show.
+- If Zeffy says it cannot take the company, has not answered within three weeks of the written question, or takes it
+  only through another organization's 501(c)(3) and the AG team holds off, the maintainer and the AG team choose an
+  alternative, with Ticket Tailor and Square as the first candidates, in time for the next show that sells tickets,
+  and increment 8 is replanned around it.
 - If Zeffy's store cannot keep stock for each size and color pair, each color becomes an item of its own with sizes
   as its one variant, or the content lead counts stock by hand. A store that fails its test stays shut.
 - If Zeffy's store is not open by cutover, the online shop closes a few days before it, and merch is sold in person
   until the store opens.
-- If the lawyer has not answered by Previews & Pairings, the merch table sells merch at a price and gifts go
-  separately through Fractured Atlas, for the lawyer to confirm later.
+- If the lawyer has not answered by the next merch table, it sells merch at a price and gifts go separately through
+  Fractured Atlas, for the lawyer to confirm later.
 - If the content lead's Sanity test in increment 1 fails, EmDash gets the same test on the same Astro site within a
-  week, and cutover moves past Previews & Pairings.
-- If the new site is not ready to cut over by the cut-off date, Previews & Pairings runs on the old site and cutover
-  follows the show. If the show's tickets sell through Tickera, cutover follows the show whatever else is ready.
-- If the freeze date slips, increment 5's mock-ups use the old site as it stands, the maintainer takes a working copy
-  before increment 6 starts, and the last pass in increment 9 catches anything changed after that.
-- If cutover moves past Previews & Pairings, the content lead and the maintainer review the freeze, since it would
-  then last into January.
-- If Fractured Atlas has not approved the new wording about gifts by cutover, the new site keeps the wording the old
-  site already uses until it has (*Inferred*: that wording was approved when it went up).
+  week.
+- If increment 3 has not landed when the AG team announces the new site, it is announced as coming, without an
+  address.
+- If cutover has not happened by the first Elementor Pro or Tickera renewal date, the content lead and the maintainer
+  decide whether to keep the freeze, so the old site's content keeps ageing, or lift it, so the AG team edits the old
+  site as usual again and the last pass grows.
+- If Fractured Atlas has not approved the new wording about gifts when the giving pages are ready, they are published
+  with the wording the old site already uses until it has (*Inferred*: that wording was approved when it went up).
 - If email is still undecided at cutover, increment 12 moves to an epic of its own and this epic closes without it.
 
 ## Standing constraints
@@ -120,13 +145,14 @@ Checked on 2 November 2026, and updated on 5 November 2026 after the AG team's m
 - One branch per increment, in this checkout. The agent shows each commit message before committing and pushes only
   when asked.
 - Previews & Pairings never depends on the new site.
-- The old site keeps running, and the AG team keeps editing it as usual until the content lead's freeze date. After
-  that it gets only urgent changes, which the maintainer's last pass carries across, so nothing is entered twice.
-  Before cutover it otherwise changes only through the steps in this epic: the pay-or-give page in increment 2, the
-  DNS move in increment 3, the links to Zeffy or the alternative and the WooCommerce shop closing in increment 8, the
-  checkout closing in increment 9, deleting unused Tickera check-in keys, and security updates to WordPress and its
-  plugins.
-- No show after Previews & Pairings goes on sale through Tickera.
+- The old site keeps running beside the new one until cutover. Its content is frozen, so it gets only urgent changes.
+  The content lead tells the maintainer of each one, he reruns the import for the changed pages within a week, and
+  she publishes the new draft. Until cutover the pay-or-give page and the ticket and store links live in both places,
+  and everything else is entered once, on the old site. Before cutover the old site otherwise changes only through
+  the steps in this epic: the pay-or-give page in increment 2, the DNS move in increment 3, the links to Zeffy or the
+  alternative and the WooCommerce shop closing in increment 8, the checkout closing in increment 9, the Now list, and
+  security updates to WordPress and its plugins, which the maintainer applies as they come, after a backup.
+- No show after Previews & Pairings uses Tickera, for sales or registrations.
 - No records about people enter this repository or the agent's workspace: orders, attendee lists, donor records,
   sign-ups and form entries. The maintainer exports them straight onto his own computer, outside this repository, into
   a folder the agent never reads, and the company owner holds the one backup copy.
@@ -140,8 +166,12 @@ Checked on 2 November 2026, and updated on 5 November 2026 after the AG team's m
   maintainer's computer, and never in a file the repository tracks. Every diff is read for secrets before it is
   committed.
 - The build reads published content only, and the token that can read drafts lives only with the draft preview.
-- The preview site lives at the web address Cloudflare gives it, kept out of search engines by a header rule that
-  applies to that address alone, so the rule never follows the site onto authenticgrooves.com.
+- From increment 1, header rules keep every workers.dev address of the new site, version addresses included, and
+  redesign.authenticgrooves.com out of search engines until cutover, so the rules never follow the site onto
+  authenticgrooves.com, and the preview site carries the new-site banner. Both come off at cutover, apart from the
+  rules for the workers.dev addresses, which stay.
+- Sample content stays out of Sanity's production dataset. It lives in the repository's test fixtures and on the
+  style sample page, labelled as sample, so the public preview site never shows a show that does not exist.
 - Every increment that changes a page checks it at 360 px first and against WCAG 2.2 AA, with an automated
   accessibility scan and a keyboard-only pass.
 - Speed is checked in the lab before cutover and on real visits after it. A lab test cannot measure the response to
@@ -166,17 +196,25 @@ Checked on 2 November 2026, and updated on 5 November 2026 after the AG team's m
   the delivery plan and the public-repository files as its first pushed commits.
 - A Sanity project with one content type, Event: title, start date and time, venue, description, flyer image with
   required alt text, and an optional ticket link.
-- Sanity Studio hosted by Sanity, with the content lead, the company owner, the company member and the maintainer able
-  to sign in.
+- Sanity Studio hosted by Sanity, deployed by the maintainer from his own signed-in command line, with the content
+  lead, the company owner, the company member and the maintainer able to sign in.
 - The preview site: the site, built by Cloudflare from the repository and served at the web address Cloudflare gives
-  it, listing upcoming events with a page for each, and kept out of search engines by a header rule for that address
-  alone.
+  it, listing upcoming events with a page for each, under the new-site banner.
+- Header rules for every workers.dev address of the site, version addresses included, through the placeholder pattern
+  Cloudflare documents ([Cloudflare](https://developers.cloudflare.com/workers/static-assets/headers/)), and for
+  redesign.authenticgrooves.com and the rehearsal address increment 9 uses, which can be named before they exist.
+- The Worker's configuration setting the workers.dev address and version addresses on explicitly, and a decision,
+  recorded in the Done entry, on where redesign.authenticgrooves.com will be declared. Cloudflare's builds deploy
+  from the repository's configuration every time, routes there replace the dashboard's, and adding a route switches
+  workers.dev off unless it is set
+  ([Cloudflare](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)).
 - A rebuild whenever something is published in Sanity, through a webhook that calls a Cloudflare deploy hook. Sanity's
   free plan allows two webhooks ([Sanity pricing](https://www.sanity.io/pricing)), and this uses one. The deploy hook's
   web address is itself a credential, so it lives in Sanity's settings and nowhere in the repository. The build reads
   published content only.
-- A first automated check, run on every push, that builds the site from sample content and confirms an event's
-  title, date and venue, and its ticket link when it has one, appear as text on its page.
+- A first automated check, run on every push, that builds the site from sample content in the repository's test
+  fixtures and confirms an event's title, date and venue, and its ticket link when it has one, appear as text on its
+  page.
 - A "This repository" section in `AGENTS.md`, and instructions in the README for running the site and its checks.
 
 ### Deliberately not
@@ -184,6 +222,7 @@ Checked on 2 November 2026, and updated on 5 November 2026 after the AG team's m
 - The real look. Pages use the palette and system fonts and nothing more.
 - Any content type besides events, the home page, or any page besides the event list and the event pages.
 - Past events, featured events, PDF programs, the cancelled box and draft preview.
+- The editors' announcement banner, which comes with site settings in increment 6.
 - Any change to the old site or the domain.
 - A GitHub workflow started by the webhook. It would need a token able to change the code, stored where every Sanity
   administrator can read it.
@@ -192,8 +231,7 @@ Checked on 2 November 2026, and updated on 5 November 2026 after the AG team's m
 
 One real event goes through every layer at once: Sanity, the repository, Cloudflare's build and the published page.
 It also tests the design's biggest risk first, which is whether the content lead finds Sanity Studio easier than
-Elementor. If she does not, EmDash gets the same test on the same Astro site within a week, and cutover moves past
-Previews & Pairings.
+Elementor. If she does not, EmDash gets the same test on the same Astro site within a week.
 
 ### How you know it worked
 
@@ -204,21 +242,28 @@ Previews & Pairings.
 - A draft saved in Studio stays off the preview site until it is published.
 - Within a few minutes of publishing, the event appears on the preview site, and it reads properly on her own phone.
 - The maintainer changes the event's title in Sanity and sees the new title on the preview site after the rebuild.
-- The preview site's responses carry the header that keeps search engines away.
+- The preview site's responses, at its workers.dev address and at a version address, carry the header that keeps
+  search engines away, and its pages show the new-site banner.
 - The automated check passes on GitHub.
+- A second person from the AG team signs in to GitHub, Cloudflare and Sanity as an owner or administrator.
 - A deliberately broken build leaves the previous version of the preview site live (*Inferred*: Cloudflare's
   documentation implies this without stating it, so it gets confirmed here).
 
 ### Needs from you
 
-- Maintainer: the prerequisites marked for increment 1. The AG team agreed to the license on 5 November 2026, so the
-  first push waits only on the organization and the repository.
-- Maintainer: the company's Cloudflare account, with you as administrator and a second person who can get in.
+- Maintainer: the prerequisites marked for increment 1. By 22 December 2026 all were in place apart from the second
+  person on each account, the Sanity organization check in Now, and the company's legal name, which the first push
+  does not wait for.
+- Maintainer: the Worker connected to the repository, the deploy hook and Sanity's webhook, made by the maintainer in
+  the dashboards from steps the agent writes, so the agent holds no token that can change an account.
+- Maintainer: the Studio deployed with `sanity deploy` from his own signed-in command line, so the agent never holds
+  his Sanity login.
+- Maintainer: the content lead invited to Sanity as Administrator before her test.
 - Content lead: forty-five minutes, with a real upcoming event, its flyer and a paragraph about it written in Word,
   once the maintainer says the code is pushed.
-- Maintainer: approval before the agent creates the Cloudflare project, the Sanity project and the webhook.
-- AG team: a second person for each account, starting with a second GitHub owner and a second Cloudflare
-  administrator before the first push (design open question 7).
+- AG team: one person, who becomes the second on each account, makes a GitHub, a Cloudflare and a Sanity login with
+  two-step sign-in turned on. The maintainer invites them as GitHub owner, Cloudflare Super Administrator and Sanity
+  Administrator during this increment (design open question 7).
 - AG team: the company's legal name for the license (design open question 2), whenever it is to hand.
 
 ## 2. The pay-or-give page on the old site
@@ -245,10 +290,10 @@ Previews & Pairings.
 
 ### Why this shape
 
-The flyers for Previews & Pairings will carry the page's QR code, so the page has to work before they are printed,
-whatever sells the show's tickets. Its web address never changes, so it can list today's ways to pay now and Zeffy's
-later without a flyer being reprinted. It replaces the Linktree page that, the content lead said, made paying or
-giving much easier at a recent festival. The count of monthly donations helps answer design open question 4, on
+Flyers and the merch table will carry the page's QR code, so the page has to work before the next ones are printed,
+whatever sells the next show's tickets. Its web address never changes, so it can list today's ways to pay now and
+Zeffy's later without a flyer being reprinted. It replaces the Linktree page that, the content lead said, made paying
+or giving much easier at a recent festival. The count of monthly donations helps answer design open question 4, on
 whether the Stripe donation link stays.
 
 ### How you know it worked
@@ -263,9 +308,7 @@ whether the Stripe donation link stays.
 - Content lead: the pay-or-give page, with any wording that mentions Fractured Atlas or asks for gifts sent to
   Fractured Atlas at least five business days before it goes up.
 - AG team: the answer on Fractured Atlas and the Stripe donation link (design open question 4), which decides what
-  the page offers for giving, by Friday 20 November 2026.
-- AG team: when the tickets for Previews & Pairings go on sale (design open question 5), now, and agreement to the
-  cut-off (design open question 10) by Friday 20 November 2026.
+  the page offers for giving.
 - Maintainer: the count of monthly Stripe donations.
 
 ## 3. DNS on Cloudflare
@@ -277,11 +320,20 @@ whether the Stripe donation link stays.
   during the import, because Cloudflare otherwise routes the old site through its proxy by default
   ([Cloudflare](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/)).
 - Cloudflare Web Analytics on the old site, if the maintainer chooses to route it through Cloudflare's proxy.
+- The preview site at redesign.authenticgrooves.com, attached as a custom domain of its Worker once the zone is
+  active, which a custom domain needs
+  ([Cloudflare](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)), declared where
+  increment 1 decided, with increment 1's header rule and new-site banner already in place.
+- The move made either by Monday 4 January 2027 or after Sunday 10 January 2027, and not in the five days before
+  Previews & Pairings, on two quiet days.
+- The way back written down: setting GoDaddy's nameservers back to DigitalOcean's, whose zone stays untouched until
+  increment 11, which takes as long as the move.
 
 ### Deliberately not
 
 - Cutover. authenticgrooves.com and www still point at the droplet.
-- A web address on the domain for the preview site, which stays at the address Cloudflare gives it.
+- Routing the old site through Cloudflare's proxy before Previews & Pairings is over, because Cloudflare's checks
+  could get between Tickera's check-in app and WordPress (*Inferred*).
 - A Web Analytics snippet in WordPress, which would be one more change to the old site.
 - Moving the registration away from GoDaddy, which waits for increment 11.
 - Any mail record. The old site may send ticket and order emails from the domain, and a strict SPF or DMARC record
@@ -291,8 +343,9 @@ whether the Stripe donation link stays.
 
 It takes DigitalOcean out of the domain's path before anything depends on that, it turns the eventual cutover into a
 few changes in one Cloudflare dashboard, and it lets the registration move later, which Cloudflare allows only once
-the domain's DNS is active there. Doing it in November leaves time for surprises before December. If the old site is
-routed through the proxy, its visits from this point test the design's guess that most visitors use phones.
+the domain's DNS is active there. It also gives the preview site its public address, so the AG team can see the new
+site there while it is built. If the old site is routed through the proxy, its visits from this point test the
+design's guess that most visitors use phones.
 
 ### How you know it worked
 
@@ -300,8 +353,10 @@ routed through the proxy, its visits from this point test the design's guess tha
 - The old site loads exactly as before at authenticgrooves.com and www, including its checkout and the WordPress
   admin.
 - If the old site is proxied, a week of its visits in Web Analytics shows the split between phones and desktops.
-- If the old site is proxied, its security certificate renews as normal before 18 January 2027, when the current one
-  expires. Let's Encrypt no longer sends warning emails, so the maintainer checks the date in mid-December 2026
+- redesign.authenticgrooves.com loads the preview site over HTTPS, under the new-site banner, and its responses carry
+  the header that keeps search engines away. The workers.dev address still answers after the next rebuild.
+- The old site's security certificate keeps renewing itself. On 22 December 2026 it was valid until 21 March 2027.
+  Let's Encrypt no longer sends warning emails, so the maintainer checks the date again in late February 2027
   ([Let's Encrypt](https://letsencrypt.org/2025/01/22/ending-expiration-emails/)).
 
 ### Needs from you
@@ -311,18 +366,21 @@ routed through the proxy, its visits from this point test the design's guess tha
   though the domain carries registrar locks. If the domain has GoDaddy's Domain Protection, the change also asks for a
   one-time code, from two-step verification if that has been on for at least 24 hours, and otherwise sent to the
   GoDaddy account's email address.
-- Maintainer: a decision on the old site. Routing it through Cloudflare's proxy adds analytics and some protection
-  without touching WordPress, but puts Cloudflare between visitors and WordPress, where a wrong setting can break the
-  admin, the checkout or the certificate renewal (*Inferred*). Leaving it as DNS only changes nothing and gives no
-  phone-or-desktop answer before cutover.
-- Maintainer: two quiet days with no ticket sale closing, because GoDaddy says a nameserver change can take up to
-  48 hours to reach everyone ([GoDaddy](https://www.godaddy.com/help/change-my-domain-nameservers-664)).
+- Maintainer: a decision on the old site, after Previews & Pairings. Routing it through Cloudflare's proxy adds
+  analytics and some protection without touching WordPress, but puts Cloudflare between visitors and WordPress, where
+  a wrong setting can break the admin, the checkout or the certificate renewal (*Inferred*). Leaving it as DNS only
+  changes nothing and gives no phone-or-desktop answer before cutover.
+- Maintainer: how the droplet renews its certificate, checked over file access before the move, because a renewal
+  through DigitalOcean's DNS would stop working once the nameservers move.
+- Maintainer: two quiet days, by Monday 4 January 2027 or after Sunday 10 January 2027, because GoDaddy says a
+  nameserver change can take up to 48 hours to reach everyone
+  ([GoDaddy](https://www.godaddy.com/help/change-my-domain-nameservers-664)).
 
 ## 4. Old content copied and sorted
 
 ### Delivers
 
-- On the content lead's freeze date, a copy of the old site's public content, taken from the website as visitors see
+- Now that the content is frozen, a copy of the old site's public content, taken from the website as visitors see
   it and from the lists of pages, media and products that WordPress publishes for other software to read: the text,
   HTML and stylesheets of every page, the product list and the media list. Elementor keeps some background images
   only in a page's stylesheet.
@@ -349,14 +407,14 @@ routed through the proxy, its visits from this point test the design's guess tha
 
 ### Why this shape
 
-A freeze date gives the copy a known starting point, and the AG team asked for unused photos to be cleaned out rather
+The freeze gives the copy a known starting point, and the AG team asked for unused photos to be cleaned out rather
 than carried over. The walkthrough comes straight after the copy, so the AG team settles what comes across, pages and
 events alike, before anything is imported.
 
 ### How you know it worked
 
-- The address list has as many rows as the old sitemap's covered addresses and PDF programs on the freeze date. On
-  2 November that was 64 addresses and 3 public PDFs, 67 rows.
+- The address list has as many rows as the old sitemap's covered addresses and PDF programs on the day of the copy.
+  On 2 November that was 64 addresses and 3 public PDFs, 67 rows.
 - Every page in the address list has the walkthrough's decision, and the Done entry lists the pages held back, the
   pages left behind and the number of events kept from each page.
 - Every media item, photos, PDFs, videos and the Word document alike, is on exactly one side of the split.
@@ -364,7 +422,6 @@ events alike, before anything is imported.
 
 ### Needs from you
 
-- Content lead: the freeze date, no later than Friday 20 November 2026.
 - Maintainer: file access to the droplet, and the media download.
 - AG team and maintainer: the walkthrough of pages and events, roughly an hour (*Inferred*).
 
@@ -372,10 +429,10 @@ events alike, before anything is imported.
 
 ### Delivers
 
-- Mock-ups on the maintainer's computer, made with real text and photos from the old site, shown to the AG team from
-  the week of 9 November 2026: two or three directions for the home page and an event page on a phone, and A, B and C
-  versions of any other part where a choice is open. The AG team chooses a direction by Friday 20 November 2026, and
-  one round of changes follows. The mock-ups stay off the repository, because the text and photos in them do.
+- Mock-ups on the maintainer's computer, made with real text and photos from the old site, shown to the AG team as
+  they come: two or three directions for the home page and an event page on a phone, and A, B and C versions of any
+  other part where a choice is open. The AG team chooses a direction before increment 6 builds pages in it, and one
+  round of changes follows. The mock-ups stay off the repository, because the text and photos in them do.
 - Web fonts chosen as part of that design for how well they read on a phone, openly licensed and served from the
   site.
 - The colors the design keeps, lavender among them, and its type sizes and spacing, each defined once and used by
@@ -385,7 +442,8 @@ events alike, before anything is imported.
   page header, the short list of what is coming up, the carousel, and the background video with its pause button,
   served so that an iPhone can play it.
 - Colors that stay the same when a visitor's device is in dark mode, with the page declaring itself light-only.
-- A style sample page on the preview site showing all of it, with sample content.
+- A style sample page on the preview site showing all of it, with sample content labelled as sample, from the
+  repository rather than from Sanity.
 - The event pages from increment 1, in the new look.
 
 ### Deliberately not
@@ -408,7 +466,7 @@ designs is easier than describing one.
 
 ### How you know it worked
 
-- The AG team chooses a direction by Friday 20 November 2026, and approves the style sample.
+- The AG team chooses a direction, and approves the style sample, before increment 6 starts.
 - In the chosen design, the home page links straight to the next show and its tickets, the classes, the pay-or-give
   page and the way to get in touch, each one tap away.
 - Every text and background pair in use reaches 4.5:1 contrast, checked by the automated scan.
@@ -422,8 +480,7 @@ designs is easier than describing one.
 
 ### Needs from you
 
-- AG team: time to look at mock-ups as they come, from the week of 9 November 2026, and the choice of a direction by
-  Friday 20 November 2026.
+- AG team: time to look at mock-ups as they come, and the choice of a direction before increment 6 starts.
 - AG team: the answer on the logo, including a version for a light background (design open question 3).
 - AG team: the original files of the background videos, from whoever made them or runs the company's YouTube channel.
 
@@ -445,14 +502,17 @@ designs is easier than describing one.
 - A second, empty Sanity dataset for restore tests. A dataset is Sanity's name for one complete copy of the content,
   and the free plan allows two.
 - Draft preview: a page rendered on request that shows editors their unpublished changes, reading drafts with a token
-  kept in Cloudflare's settings and nowhere else.
+  kept in Cloudflare's settings and nowhere else, and sending its own header that keeps search engines away, because
+  header rules do not reach pages rendered on request.
 - Structured event data on every event page.
 - The Class or program type, listed on the Connect page, with the company class and the Authentic: Movers Program,
   each with its sign-up link, a Google Form until a Zeffy registration replaces it.
 - The events and classes the walkthrough kept, imported by the maintainer from the copy as unpublished drafts, with
-  the photos they use. Each item carries a key made from its old page's address and its place on that page, the
-  event from increment 1 is keyed by hand, and the import keeps a record of what it wrote, so a rerun never brings
-  anything across twice or overwrites an editor's change. Details that sit only in a flyer image are typed into the
+  the photos they use. Each item carries a key made from its old page's address and its title or name, with an
+  event's date, using its place on the page only when it has neither. The event from increment 1 is keyed by hand,
+  and the import keeps a record of what it wrote, so a rerun never brings anything across twice or overwrites an
+  editor's change. A rerun first copies again the pages WordPress marks as changed, and publishing an imported item
+  without changing it does not count as an editor's change. Details that sit only in a flyer image are typed into the
   fields by the agent. The agent also drafts alt text for every imported image, and the content lead checks both and
   publishes each item once she has reviewed it in the draft preview.
 - Site settings: menu, footer, contact email, social links, the link to the store, tagline, announcement banner, and
@@ -493,7 +553,8 @@ Sanity.
   Google Docs, previews it as a draft, and edits the menu, unaided.
 - The number of events imported from each kept page matches the walkthrough's count, no event appears twice in
   Sanity, the real event from increment 1 included, and every imported image has alt text or is marked decorative.
-- Running the import a second time changes nothing.
+- Running the import a second time changes nothing. With a new event added at the top of a copied list, a rerun
+  brings in that one event as a new draft and changes nothing else.
 - A night's export exists in the company's Cloudflare storage, and importing it into the second dataset brings an
   event back.
 - A deliberately failed run of the nightly job reaches both people it should alert.
@@ -509,9 +570,8 @@ Sanity.
 
 ### Delivers
 
-- A check, when this starts, that the launch-set pages built here, the pay-or-give page, about, merch and contact, can
-  be ready by the cut-off, and they come first. The rest of the launch set, the home page and the Create, Collaborate
-  and Connect pages, comes from increment 6.
+- The launch-set pages built here, the pay-or-give page, about, merch and contact, built first. The rest of the
+  launch set, the home page and the Create, Collaborate and Connect pages, comes from increment 6.
 - The Person, Work and Supporter types.
 - The general Page type, with its fixed set of sections, carousel and button among them.
 - Pages for the company, performers, guest artists, the Movers program, repertory, supporting AG, becoming a
@@ -529,7 +589,9 @@ Sanity.
   and whatever else the AG team asks for.
 - The home page's ways in to giving, merch and contact.
 - Repertory videos that load YouTube only when someone presses play, so a page with many videos stays fast.
-- The new site's wording about gifts, in Fractured Atlas's standard text, sent to Fractured Atlas for approval.
+- The new site's wording about gifts, in Fractured Atlas's standard text, approved by Fractured Atlas before the
+  giving pages are published, because the preview site is public. Until then the giving pages carry the wording the
+  old site already uses.
 
 ### Deliberately not
 
@@ -543,7 +605,7 @@ Sanity.
 These pages change less often than events, and they share the same pieces: lists of people, works and supporters,
 laid out with the components from increment 5. Building them together keeps those pieces consistent, and bringing in
 their real content as they are built means every page is checked with what it will actually say. The launch-set pages
-come first, so that whatever runs late is a page the cut-off does not need.
+come first, so that whatever runs late is a page cutover does not need.
 
 ### How you know it worked
 
@@ -560,21 +622,25 @@ come first, so that whatever runs late is a page the cut-off does not need.
 ### Needs from you
 
 - Content lead: the ways to pay in person to list on the pay-or-give page.
-- Content lead: the new site's wording about gifts, sent to Fractured Atlas at least five business days before
-  cutover, so by Friday 11 December 2026 for an 18 December cutover.
+- Content lead: the new site's wording about gifts, sent to Fractured Atlas at least five business days before the
+  giving pages are published.
 - AG team: what else the contact page should carry, which the maintainer checks with them during this increment.
 - Content lead: the review of the imported pages, and their alt text, with the maintainer, roughly an evening
   (*Inferred*).
+- AG team: the company owner and the company member check the pages about them and their work in the draft preview,
+  before they are published.
 
 ## 8. Tickets and merch on Zeffy
 
 ### Delivers
 
-Once Zeffy says yes as the company is now, a prerequisite above:
+The setup can start now. Nothing takes money before Zeffy has said yes in writing that it takes the company as it is
+now, a prerequisite above, and the tickets for the next show that sells them are ready before they go on sale:
 
-- The account verified, with the maintainer added as a user.
-- Tickets for the next show on Zeffy, set up by the content lead, Previews & Pairings included if its tickets are not
-  already on sale through Tickera. Tickets can go live before the store.
+- The account the company owner owns, on which the maintainer was already a user with full access by 22 December
+  2026, when its bank and identity check said it could accept payments.
+- Tickets for the next show that sells them, set up on Zeffy by the content lead, unless a venue sells them. Tickets
+  can go live before the store.
 - A user on the company's Zeffy account, added by the company owner, for each person who takes payments at the door
   or the merch table, each with permission to check guests in from the app on each show's campaign. The maintainer
   helps each of them set up Zeffy's Tap to Pay app on the phone they will carry, which on an iPhone asks for its
@@ -592,18 +658,16 @@ Once Zeffy says yes as the company is now, a prerequisite above:
 - The WooCommerce shop closed once the store opens, its shop page linking to the new store, so the same stock is never
   sold in two places.
 
-If Zeffy takes the company only through another organization's 501(c)(3), the AG team decides by Friday
-4 December 2026, by its test of 5 November: simple to set up now and simple to switch away from later, with that
+If Zeffy takes the company only through another organization's 501(c)(3), the AG team decides by its test of
+5 November: simple to set up now and simple to switch away from later, with that
 organization's agreement in writing. The account is then in that organization's name, the one exception to the
 company owning every account. Fractured Atlas cannot be that organization.
 
-If Zeffy says no, has not answered by Friday 20 November 2026, or the AG team holds off on that route, the maintainer
-and the AG team choose an alternative by Friday 4 December 2026, with Ticket Tailor and Square as the first
-candidates, aiming still to be ready before the tickets for Previews & Pairings go on sale. This increment is then
-replanned around it.
+If Zeffy says it cannot take the company, or the AG team holds off on that route, the maintainer and the AG team
+choose an alternative, with Ticket Tailor and Square as the first candidates, in time for the next show that sells
+tickets. This increment is then replanned around it.
 
-Either way, gifts keep going through Fractured Atlas, and Previews & Pairings sells on whichever service is chosen,
-without switching once sales have started.
+Either way, gifts keep going through Fractured Atlas, and a show never switches service once its sales have started.
 
 ### Deliberately not
 
@@ -621,8 +685,8 @@ without switching once sales have started.
 Zeffy does not depend on the new site, because the old site can link to it as easily as the new one, so it lands
 whenever Zeffy says yes and nothing in the code waits for it. Moving tickets and merch to it takes them off WordPress
 plugins before cutover and ends card fees on them. Tickets come before the store because they race the on-sale date,
-and the store waits on its stock test and the lawyer. Whatever sells the tickets for Previews & Pairings has to be
-ready before they go on sale, so this increment decides whether the site can go live before the show.
+and the store waits on its stock test and the lawyer. No show after Previews & Pairings uses Tickera, so whatever
+sells the next show's tickets has to be ready before they go on sale.
 
 ### How you know it worked
 
@@ -635,21 +699,25 @@ ready before they go on sale, so this increment decides whether the site can go 
 - No payment produces a tax receipt in the company's name.
 - The old site's pay-or-give page leads to Zeffy for tickets and merch.
 - The WooCommerce shop is closed, and its shop page links to the new store.
-- On the alternative path, the Done entry records the alternative chosen by Friday 4 December 2026, and the replanned
-  increment carries its own checks.
+- Zeffy's written yes is kept with the company's records, and the Done entry notes its date.
+- On the alternative path, the Done entry records the alternative chosen and why, and the replanned increment carries
+  its own checks.
 
 ### Needs from you
 
 - AG team: the lawyer's answers on merch given for gifts, and on Colorado registration and sales tax (design open
-  questions 8 and 9), before the store opens and before Previews & Pairings.
+  questions 8 and 9), before the store opens and before the next merch table.
 - Content lead: the list of products to carry over, the tickets and the store set up in Zeffy, and the old site's
   links pointed at them.
 - Content lead: a count of the merch in stock, by size and color, roughly an evening (*Inferred*).
 - Company owner: a Zeffy user for each person who takes payments at the door or the merch table.
 - AG team: a door phone that passes the setup checks of Zeffy's Tap to Pay app: an iPhone XS or later on iOS 17 or
   newer, or a recent Android phone, and not a tablet.
-- AG team and maintainer: if it comes to it, the research and the choice of an alternative, by Friday
-  4 December 2026.
+- Company owner: Zeffy's yes in writing that it takes the company as an LLC working toward 501(c)(3) status, asked
+  from her account in a message that describes the company accurately (design open question 6), before the first
+  campaign takes money. No answer within three weeks counts as a no.
+- AG team: who sells the tickets for Collections, and when they go on sale (design open question 5).
+- AG team and maintainer: if it comes to it, the research and the choice of an alternative.
 
 ## 9. Ready for cutover
 
@@ -670,17 +738,27 @@ ready before they go on sale, so this increment decides whether the site can go 
   or the Create or Collaborate page, ticket templates to the Create page, PDF programs to their new home, and pages
   left behind to the nearest new page. Addresses end in a slash, as WordPress's do. www goes to the bare domain
   through a Cloudflare redirect rule, which the redirect file cannot do.
-- An automated check, run on the deployed preview site, that every row of the address list answers as it should: a
-  301 to a page that loads for an address that moves, a 302 for a held-back page, and the page itself for an address
-  the new site keeps.
+- A second Cloudflare redirect rule, written down and ready to switch on at cutover, that sends every address on
+  redesign.authenticgrooves.com to the same page on authenticgrooves.com: temporary (302) during the rollback window
+  and permanent (301) after it, with redesign.authenticgrooves.com left attached to the site so the rule can act
+  before the site does. The header rule for redesign.authenticgrooves.com and the new-site banner come off with it.
+- A note, for the maintainer to decide in the Done entry, on whether the old addresses' redirects are also temporary
+  during the rollback window, because a browser can remember a permanent redirect after a rollback
+  ([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110#section-15.4.2)).
+- An automated check, run against redesign.authenticgrooves.com, or with a descriptive User-Agent at the workers.dev
+  address, where Cloudflare's browser check turns away some default user agents, that every row of the address list
+  answers as it should: a 301 to a page that loads for an address that moves, a 302 for a held-back page, and the
+  page itself for an address the new site keeps.
 - The WooCommerce checkout closed a few days before the cutover date, if Zeffy's store has not replaced it already,
   so every open order is sent before the switch.
 - An accessibility audit of every page: the automated scan, a keyboard-only pass, and a screen reader pass on a phone.
 - A lab test of the main pages at 360 px, against the limits in the standing constraints.
 - The cutover and rollback steps, written down and rehearsed on a throwaway web address on the domain, such as
-  test.authenticgrooves.com. Cutover attaches the new site to the bare domain and www. Rolling back removes it again
-  and restores the old server's records, their values written down beforehand, www's IPv6 record included. The
-  rehearsal proves the switching steps. WordPress itself can only be checked at its own address (*Inferred*).
+  test.authenticgrooves.com, which increment 1's header rules already cover. Cutover attaches the new site to the
+  bare domain and www and switches the redesign rule on. Rolling back removes the new site again, switches the
+  redesign rule off and restores the old server's records, their values written down beforehand, www's IPv6 record
+  included. The rehearsal proves the switching steps, including that the redesign rule acts while
+  redesign.authenticgrooves.com stays attached. WordPress itself can only be checked at its own address (*Inferred*).
 - A written export checklist for the maintainer: what to export from WordPress, how to take the final backup of the
   WordPress files and database, and where each goes.
 - The caching time on every record for the bare domain and www, www's IPv6 record included, lowered to five minutes
@@ -694,8 +772,8 @@ ready before they go on sale, so this increment decides whether the site can go 
 ### Deliberately not
 
 - Any change to what authenticgrooves.com points at.
-- A cutover while a show still sells or checks in through Tickera.
-- A cutover after the cut-off and before Previews & Pairings is over.
+- A cutover while a show still takes sales or registrations, or checks people in, through Tickera, so none before
+  Previews & Pairings is over, or in the final week of any show's ticket sales, whoever sells them.
 - A cutover with any launch-set page unpublished.
 
 ### Why this shape
@@ -715,8 +793,7 @@ be fixed under pressure.
 
 ### Needs from you
 
-- AG team: the cutover date, by the cut-off or else after Previews & Pairings, away from the final week of any show's
-  ticket sales and after the last show sold through Tickera.
+- AG team: the cutover date, after Previews & Pairings and away from the final week of any show's ticket sales.
 - Content lead, company owner and maintainer: the phone check and the agreement.
 
 ## 10. Cutover
@@ -731,9 +808,11 @@ be fixed under pressure.
   entries from WordPress onto his own computer, beside a final backup of the WordPress files and database, in the
   folder the agent never reads, with the one backup copy of both given to the company owner. He follows the checklist
   from increment 9 and reaches the old site's admin through a hosts-file entry on his own computer.
-- The droplet left running and untouched as the rollback window. After a December cutover it stays until Monday
-  11 January 2027, after Previews & Pairings and a week before its security certificate expires on 18 January 2027.
-  After a cutover that follows the show, the window is about a week.
+- redesign.authenticgrooves.com redirecting temporarily to the same page on authenticgrooves.com, through the rule
+  from increment 9, its header rule and the new-site banner removed. The workers.dev addresses stay, kept out of
+  search engines.
+- The droplet left running and untouched as the rollback window, for about a week, ending at least a week before the
+  certificate it last renewed expires.
 
 ### Deliberately not
 
@@ -744,15 +823,15 @@ be fixed under pressure.
 ### Why this shape
 
 Cutover and rollback each take a few rehearsed changes in one Cloudflare dashboard, so cutover gets an increment of its
-own with nothing else riding on it. Keeping the droplet until after Previews & Pairings means the show can still fall
-back to the old site. The exports come straight after the switch, because once visitors no longer reach the old site
-it stops taking orders, so the exports are complete (*Inferred*). That leaves the retirement in increment 11 as a short
-checklist.
+own with nothing else riding on it. Keeping the droplet for a week means the switch can still be undone. The exports
+come straight after the switch, because once visitors no longer reach the old site it stops taking orders, so the
+exports are complete (*Inferred*). That leaves the retirement in increment 11 as a short checklist.
 
 ### How you know it worked
 
 - authenticgrooves.com and www load the new site over HTTPS, on a phone and on a desktop.
-- Old web addresses from social media posts and printed QR codes land on the right new pages.
+- Old web addresses from social media posts and printed QR codes land on the right new pages, and a link to a page
+  on redesign.authenticgrooves.com lands on the same page at authenticgrooves.com.
 - With his own card, the maintainer buys a ticket from the live site if one is on sale, and a merch item if the store
   is open, and refunds them, writing off their fees as the cost of the test. Every link for giving leads to its page.
 - Web Analytics counts visits to the live site.
@@ -774,6 +853,7 @@ Once the rollback window has closed, with nothing needing rolling back:
 
 - The Elementor Pro and Tickera renewals cancelled by the maintainer.
 - The Stripe and PayPal keys and webhooks the old plugins used, revoked by the maintainer.
+- The redesign.authenticgrooves.com redirect made permanent (301).
 - The droplet deleted, which takes WordPress, Tickera and its check-in keys with it.
 - The DigitalOcean DNS zone removed.
 - The domain's registration transferred from GoDaddy to Cloudflare Registrar by the maintainer, after unlocking it at
