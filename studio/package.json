@@ -1,0 +1,19 @@
+{
+  "name": "authentic-grooves-studio",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Sanity Studio where Authentic: Grooves editors write the website's content.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "7.1.0",
+    "styled-components": "6.7.0"
+  }
+}
