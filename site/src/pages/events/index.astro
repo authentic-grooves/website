@@ -1,0 +1,31 @@
+---
+// Upcoming events, soonest first. Past events get no listing in increment 1.
+import Page from '../../layouts/Page.astro';
+import { loadEvents } from '../../events/source.js';
+import { denverDateTimeText, denverIsoDateTime, upcomingEvents } from '../../events/upcoming.js';
+
+const events = upcomingEvents(await loadEvents(), new Date());
+---
+
+<Page title="Upcoming events">
+  <h1>Upcoming events</h1>
+  {
+    events.length === 0 ? (
+      <p>There are no upcoming events right now.</p>
+    ) : (
+      <ul class="event-list">
+        {events.map((event) => (
+          <li>
+            <h2>
+              <a href={`/events/${event.slug}/`}>{event.title}</a>
+            </h2>
+            <p>
+              <time datetime={denverIsoDateTime(event.start)}>{denverDateTimeText(event.start)}</time>
+            </p>
+            <p>{event.venueName}</p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Page>

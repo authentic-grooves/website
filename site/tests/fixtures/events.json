@@ -1,0 +1,106 @@
+{
+  "about": "Sample events for the automated checks only. Every one is made up and labelled Sample. They never go into Sanity and never into site/public/. Dated 2001 and 2099 so the checks never go stale.",
+  "events": [
+    {
+      "title": "Sample: Spring Open Rehearsal",
+      "slug": "sample-spring-open-rehearsal",
+      "start": "2099-04-18T01:30:00.000Z",
+      "venueName": "Sample Studio Two",
+      "description": [
+        {
+          "_key": "spring1",
+          "_type": "block",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {"_key": "spring1a", "_type": "span", "marks": [], "text": "A made-up open rehearsal with no ticket link and no flyer."}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sample: Past Performance",
+      "slug": "sample-past-performance",
+      "start": "2001-06-02T01:00:00.000Z",
+      "venueName": "Sample Old Hall",
+      "venueAddress": "1 Sample Lane\nDenver, CO",
+      "ticketLink": "https://example.com/sample-past-tickets",
+      "description": [
+        {
+          "_key": "past1",
+          "_type": "block",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {"_key": "past1a", "_type": "span", "marks": [], "text": "A made-up event in the past, which must not be listed or given a page."}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sample: Winter Showcase",
+      "slug": "sample-winter-showcase",
+      "start": "2099-01-10T02:00:00.000Z",
+      "venueName": "Sample Theater",
+      "venueAddress": "123 Example Street\nDenver, CO 80202",
+      "ticketLink": "https://example.com/sample-tickets",
+      "flyer": {
+        "alt": "Sample flyer: dancers in lavender light, with the words Winter Showcase.",
+        "asset": {
+          "_type": "reference",
+          "_ref": "image-5a3e1f0c9b8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f-1200x1600-jpg"
+        }
+      },
+      "description": [
+        {
+          "_key": "win1",
+          "_type": "block",
+          "style": "h1",
+          "markDefs": [],
+          "children": [
+            {"_key": "win1a", "_type": "span", "marks": [], "text": "About the sample show"}
+          ]
+        },
+        {
+          "_key": "win2",
+          "_type": "block",
+          "style": "normal",
+          "markDefs": [
+            {"_key": "mail1", "_type": "link", "href": "mailto:sample@example.com"}
+          ],
+          "children": [
+            {"_key": "win2a", "_type": "span", "marks": [], "text": "A made-up evening of "},
+            {"_key": "win2b", "_type": "span", "marks": ["strong"], "text": "new work"},
+            {"_key": "win2c", "_type": "span", "marks": [], "text": ", with "},
+            {"_key": "win2d", "_type": "span", "marks": ["em"], "text": "guest dancers"},
+            {"_key": "win2e", "_type": "span", "marks": [], "text": ". Questions go to "},
+            {"_key": "win2f", "_type": "span", "marks": ["mail1"], "text": "the sample address"},
+            {"_key": "win2g", "_type": "span", "marks": [], "text": "."}
+          ]
+        },
+        {
+          "_key": "win3",
+          "_type": "block",
+          "style": "normal",
+          "listItem": "bullet",
+          "level": 1,
+          "markDefs": [],
+          "children": [
+            {"_key": "win3a", "_type": "span", "marks": [], "text": "Doors open at 6:30 pm"}
+          ]
+        },
+        {
+          "_key": "win4",
+          "_type": "block",
+          "style": "normal",
+          "listItem": "bullet",
+          "level": 1,
+          "markDefs": [],
+          "children": [
+            {"_key": "win4a", "_type": "span", "marks": [], "text": "About ninety minutes long"}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+/*
+ * Increment 1 uses the palette and system fonts and nothing more (delivery plan, increment 1, "Deliberately not").
+ * The palette is docs/design.md, "Look and feel". Each colour is defined once and used by name.
+ */
+:root {
+  --black: #000000;
+  --aubergine: #150e1f;
+  --plum-grey: #584d66;
+  --violet: #6300e2;
+  --bright-violet: #8e43f0;
+  --glow-blue: #4f7ec6;
+  --lavender: #e0d1ff;
+  --lilac: #cbb6f4;
+  --mist: #f3f1f6;
+  --white: #ffffff;
+}
+
+/*
+ * Only pairs whose contrast docs/design.md computed carry text: plum grey on white 7.87:1, violet on white 7.99:1,
+ * plum grey on lavender 5.52:1 and violet on lavender 5.60:1, all above the 4.5:1 of WCAG 2.2 SC 1.4.3
+ * (https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+ */
+html {
+  background: var(--white);
+  color: var(--plum-grey);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--violet);
+}
+
+/* Visible focus, WCAG 2.2 SC 2.4.7 (https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html). */
+:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+}
+
+/* Hidden until focused, then shown above the banner. */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -10rem;
+  padding: 0.5rem 1rem;
+  background: var(--white);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/*
+ * The new-site banner is an ordinary block at the top of the page, never pinned over the content, so it cannot hide
+ * whatever has keyboard focus (WCAG 2.2 SC 2.4.11,
+ * https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html).
+ */
+.new-site-banner {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--lavender);
+}
+
+.site-name,
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+main {
+  padding-bottom: 3rem;
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Links that stand alone get at least 24 by 24 CSS px to tap, WCAG 2.2 SC 2.5.8
+ * (https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html).
+ */
+.site-name a,
+.back-link,
+.ticket-link,
+.event-list h2 a {
+  display: inline-block;
+  min-height: 24px;
+  padding: 0.25rem 0;
+}
+
+.site-name {
+  font-weight: 700;
+}
+
+.event-list {
+  list-style: none;
+  padding: 0;
+}
+
+.event-list li + li {
+  margin-top: 2rem;
+}
+
+.event-list h2 {
+  margin-bottom: 0;
+}
+
+.event-list p {
+  margin: 0.25rem 0 0;
+}
+
+.venue-address {
+  white-space: pre-line;
+}
+
+.ticket-link {
+  font-weight: 700;
+}
+
+.flyer {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

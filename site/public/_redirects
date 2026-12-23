@@ -1,0 +1,3 @@
+# The home page arrives in increment 6. Until then / goes to the event list, with a temporary 302 so browsers do not
+# remember it. Format: https://developers.cloudflare.com/workers/static-assets/redirects/
+/ /events/ 302

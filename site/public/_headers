@@ -1,0 +1,19 @@
+# Keeps the new site out of search engines while it is the preview site
+# (docs/decisions/0004-both-sites-side-by-side.md). Rules use absolute URLs, so they never follow the site onto
+# authenticgrooves.com or www. There is no robots.txt: a robots.txt that blocks crawlers stops them reading this header.
+# Format and placeholders: https://developers.cloudflare.com/workers/static-assets/headers/
+
+# Every workers.dev address of the Worker: website.authentic-grooves.workers.dev, its version addresses
+# (<prefix>-website.authentic-grooves.workers.dev) and Preview addresses. A placeholder in a host stops at a dot.
+# Stays after cutover. https://developers.cloudflare.com/workers/static-assets/headers/
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
+
+# The preview site's public address from increment 3. Comes off at cutover.
+# https://developers.cloudflare.com/workers/static-assets/headers/
+https://redesign.authenticgrooves.com/*
+  X-Robots-Tag: noindex
+
+# Increment 9's rehearsal address. https://developers.cloudflare.com/workers/static-assets/headers/
+https://test.authenticgrooves.com/*
+  X-Robots-Tag: noindex

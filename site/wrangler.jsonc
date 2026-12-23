@@ -1,0 +1,23 @@
+// The Cloudflare Worker that serves the built site as static assets, with no Worker code.
+// https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/ ("If you have a static site")
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "website",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./dist"
+  },
+
+  // Both set explicitly. Adding a route switches workers.dev off unless workers_dev is set
+  // (https://developers.cloudflare.com/workers/configuration/routing/workers-dev/), and without preview_urls Wrangler
+  // leaves the existing version address setting alone
+  // (https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/).
+  "workers_dev": true,
+  "preview_urls": true
+
+  // Never add "route" or "routes" here. redesign.authenticgrooves.com, and at cutover the main domain, are attached in
+  // Cloudflare's dashboard, because once this file has any routes a deploy replaces the dashboard's: "If both are
+  // defined, only routes defined in wrangler.toml will be valid"
+  // (https://developers.cloudflare.com/workers/wrangler/deprecations/#other-deprecated-behavior). The cutover and its
+  // rollback are dashboard changes.
+}

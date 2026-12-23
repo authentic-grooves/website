@@ -1,0 +1,27 @@
+---
+// Every page's frame: language, skip link, and the new-site banner, which sits here in the layout, apart from
+// anything editors control (docs/decisions/0004-both-sites-side-by-side.md). It comes off at cutover.
+import '../styles/site.css';
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${title} | Authentic: Grooves`}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header>
+      {/* One line on purpose: the compiler drops the space at a line break before the link. */}
+      <p class="new-site-banner">This is the new Authentic: Grooves website, still being built. For everything else, visit <a href="https://authenticgrooves.com/">authenticgrooves.com</a>.</p>
+      <p class="site-name"><a href="/events/">Authentic: Grooves</a></p>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>

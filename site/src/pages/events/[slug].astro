@@ -1,0 +1,51 @@
+---
+// One page per upcoming event. Every detail is text on the page, and the flyer never holds the only copy
+// (docs/design.md, "What counts as working").
+import Page from '../../layouts/Page.astro';
+import { descriptionHtml } from '../../events/description.js';
+import { flyerImage } from '../../events/flyer.js';
+import { loadEvents } from '../../events/source.js';
+import { denverDateTimeText, denverIsoDateTime, upcomingEvents } from '../../events/upcoming.js';
+
+export async function getStaticPaths() {
+  const events = upcomingEvents(await loadEvents(), new Date());
+  return events.map((event) => ({ params: { slug: event.slug }, props: { event } }));
+}
+
+const { event } = Astro.props;
+const flyer = flyerImage(event.flyer);
+// The Studio accepts only http and https ticket links; anything else is not shown as a link.
+const ticketLink = /^https?:\/\//i.test(event.ticketLink ?? '') ? event.ticketLink : null;
+---
+
+<Page title={event.title}>
+  <p><a class="back-link" href="/events/">All upcoming events</a></p>
+  <h1>{event.title}</h1>
+  <p>
+    <time datetime={denverIsoDateTime(event.start)}>{denverDateTimeText(event.start)}</time>
+  </p>
+  <p>{event.venueName}</p>
+  {event.venueAddress && <p class="venue-address">{event.venueAddress}</p>}
+  {
+    ticketLink && (
+      <p>
+        <a class="ticket-link" href={ticketLink}>Get tickets</a>
+      </p>
+    )
+  }
+  {
+    flyer && (
+      <img
+        class="flyer"
+        src={flyer.src}
+        srcset={flyer.srcset}
+        sizes="(min-width: 42rem) 40rem, 100vw"
+        width={flyer.width}
+        height={flyer.height}
+        alt={flyer.alt}
+        decoding="async"
+      />
+    )
+  }
+  <div class="description" set:html={descriptionHtml(event.description)} />
+</Page>

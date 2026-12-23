@@ -11,6 +11,18 @@
 .DS_Store
 node_modules/
 
+# Build output and tool folders: Astro's build and cache (dist-sample/ is the build from the sample fixtures), the
+# Studio's build and runtime folder, Wrangler's state, Playwright's report and results, and the page snapshots and
+# screenshots that Kiro's Playwright browser tool saves.
+dist/
+dist-sample/
+.astro/
+.sanity/
+.wrangler/
+playwright-report/
+test-results/
+.playwright-mcp/
+
 # -----------------------------------------------------------------------------
 # Deliberately NOT enabled, because they would bite a normal project.
 #
