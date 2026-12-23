@@ -13,4 +13,5 @@ To propose a change to the code or the documents:
    `feat:`, `fix:` or `docs:`.
 5. Never commit secrets, tokens or anyone's personal data. Credentials live in each service's own settings.
 
-How to run the site and its checks locally arrives with the first code.
+How to run the site and its checks locally is in the [README](README.md#running-it-locally). GitHub runs the same
+checks on every push.

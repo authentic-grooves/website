@@ -155,3 +155,39 @@ that applies, and the skills the work needs. A session opened elsewhere does not
 
 Deleting a skill is a supported thing to do, including the domain one. Everything in this file stands on its own, so a
 missing skill costs detail and never a rule.
+
+## This repository
+
+The website for Authentic: Grooves, a dance collective in Denver. It is an Astro site built into static files, served
+by Cloudflare as a Worker with static assets and no Worker code, with its content edited in Sanity Studio.
+`docs/design.md` says what is being built and why, and `docs/epics/` holds the delivery plans.
+
+Where things live:
+
+- `site/` is the Astro site, an npm package of its own. `src/pages/` holds the pages, `src/events/` reads events and
+  works out their dates in Denver time, and `src/layouts/Page.astro` holds the new-site banner. `public/_headers` and
+  `public/_redirects` go to Cloudflare as they are, and `wrangler.jsonc` configures the Worker.
+- `site/tests/` holds the checks. `site/tests/fixtures/` holds the sample events, which are made up, labelled Sample,
+  and never go into Sanity or `site/public/`.
+- `studio/` is the Sanity Studio, a separate npm package. `schemaTypes/` holds the content types.
+- `.github/workflows/checks.yml` runs the checks on every push.
+
+Commands, using Node 24.24.0 from each package's `.nvmrc`, after `npm ci` in `site/` and in `studio/`:
+
+- In `site/`, `npm test` builds the site from the sample events into `site/dist-sample/` and checks the built pages,
+  the header and redirect files, and the Worker configuration.
+- In `site/`, `npm run test:accessibility` runs the axe scan at 360 px and 1280 px. It needs
+  `npx playwright install chromium` once.
+- In `site/`, `npm run build` builds from Sanity's published content into `site/dist/`.
+- In `studio/`, `npm run build` builds the Studio. It needs no sign-in.
+
+The build reads published content only, with no token. Sample events reach a build only when `AG_CONTENT_SOURCE` is
+`sample-fixtures`, that build goes to `site/dist-sample/` rather than `site/dist/`, and a Cloudflare build refuses it.
+
+`site/wrangler.jsonc` must never gain a `route` or `routes` key. Domains are attached in Cloudflare's dashboard,
+because routes in the file replace the dashboard's on every deploy. `workers_dev` and `preview_urls` stay set to
+`true`.
+
+Dependencies are exact versions with each lockfile committed. npm runs a dependency's install script only when the
+`allowScripts` field in that package's `package.json` approves it, so a new one is reviewed and then approved with
+`npm install-scripts approve`.

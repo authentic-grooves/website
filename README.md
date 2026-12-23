@@ -4,7 +4,8 @@ The website for Authentic: Grooves, a performance-based dance collective in Denv
 [authenticgrooves.com](https://authenticgrooves.com) with a fast, mobile-first site that the company's own people can
 keep up to date without touching layout or code.
 
-The new site is still being planned. Nothing here runs yet, and authenticgrooves.com is still the WordPress site.
+The new site is being built. So far it has a list of upcoming events and a page for each one, and
+authenticgrooves.com is still the WordPress site.
 
 ## How it will work
 
@@ -13,7 +14,37 @@ served by [Cloudflare](https://www.cloudflare.com). Tickets, merch, donations an
 for them, [Zeffy](https://www.zeffy.com) among them once it is in place, so no payment or personal data passes through
 this code.
 
-How to run the site locally and how to run its checks arrive with the first code.
+## Running it locally
+
+You need [Node.js](https://nodejs.org) 24.24.0, the version named in `site/.nvmrc` and `studio/.nvmrc`. With
+[fnm](https://github.com/Schniz/fnm), `fnm use` in either folder picks it up.
+
+The site and the Studio are separate npm packages, each with its own lockfile. Install each one once:
+
+```sh
+cd site
+npm ci
+cd ../studio
+npm ci
+```
+
+In `site/`:
+
+- `npm run dev` serves the site at http://localhost:4321/events/, with the events published in Sanity. To see the
+  sample events instead, set `AG_CONTENT_SOURCE` to `sample-fixtures` first, in PowerShell with
+  `$env:AG_CONTENT_SOURCE = 'sample-fixtures'`.
+- `npm run build` builds the site from Sanity into `site/dist/`, which is what Cloudflare serves.
+- `npm test` builds the site from the made-up sample events in `site/tests/fixtures/` into `site/dist-sample/`, then
+  checks the built pages, the header and redirect files, and the Worker configuration.
+- `npm run test:accessibility` scans the sample build with axe at 360 px and 1280 px wide. Run
+  `npx playwright install chromium` once before the first scan, which downloads the browser it uses.
+
+In `studio/`:
+
+- `npm run dev` runs the Studio at http://localhost:3333, where you sign in with your Sanity account.
+- `npm run build` builds the Studio into `studio/dist/`, with no sign-in.
+
+GitHub runs the same checks, and the Studio build, on every push.
 
 ## Where things are
 

@@ -13,8 +13,8 @@ Corrected on 5 November 2026: until then, the company was recorded here as a 501
 Facts about the current site were observed on 2 November 2026 and checked again on 22 December 2026, and what the AG
 team said comes from its meeting on 5 November 2026 and from what the maintainer reported on 22 December 2026.
 Everything about the new site is decided, apart from the open questions at the end and the details of
-its design, which the AG team settles from mock-ups, and none of it is built yet. Anything marked *Inferred* is a
-guess that still needs confirming.
+its design, which the AG team settles from mock-ups. So far only the event list and the event pages are built.
+Anything marked *Inferred* is a guess that still needs confirming.
 
 ## Who it is for
 
