@@ -10,13 +10,15 @@ one public at redesign.authenticgrooves.com once increment 3 lands
 At the AG team's meeting on 5 November 2026, the maintainer set a goal of a new site ready by December 2026, and the
 plan then suggested a cut-off of Friday 18 December 2026. Nothing was built by the cut-off. On 22 December 2026 the
 maintainer reported that the AG team was fine with the dates passing, and the cut-off was dropped. Previews &
-Pairings, on 9 and 10 January 2027, takes free registrations through Tickera on the old site and sells no tickets, and
-the AG team may announce the new site there. No later show uses Tickera.
+Pairings, on 9 and 10 January 2027, takes free registrations through a Google Form linked from the old site's events
+page and sells no tickets, and the AG team may announce the new site there. No show uses Tickera
+([decision record 0005](../../decisions/0005-previews-and-pairings-without-tickera.md)).
 
 Cutover comes once all of these hold: the launch set is published; the content lead, the company owner and the
-maintainer agree the new site is ready; no show is taking sales or registrations or checking people in through
-Tickera, which rules out anything before Previews & Pairings is over; and it is not the final week of any show's
-ticket sales, whoever sells them.
+maintainer agree the new site is ready; and it is not the final week of any show's ticket sales or registrations,
+whoever takes them. For Previews & Pairings that rules out 3 to 10 January 2027 (*Inferred*: its registrations stay
+open until the show), and cutover is expected after the show in any case, because the launch set cannot be ready
+before then (*Inferred*).
 
 Moving to the company's own 501(c)(3), once it arrives, is not part of this epic. It gets an epic of its own, and the
 design describes what changes then ([decision record 0001](../../decisions/0001-not-yet-a-501c3.md)).
@@ -67,9 +69,8 @@ These need doing whatever else is under way, most of them before Previews & Pair
   is on the separate Support AG page (/support-ag/). It was unchanged on 22 December 2026.
 - Content lead: on the old site's events page, replace or remove the "Collections Tix HERE" link, which on
   22 December 2026 still led to AXS's page for Collections 2026.
-- Maintainer: delete the unused Tickera check-in keys, in Tickera's settings in WordPress, keeping the one the door
-  phone uses for Previews & Pairings until after the show (*Inferred*: if the door checks people in with Tickera's
-  app). The keys let an app read ticket buyers' details.
+- Maintainer: delete every Tickera check-in key, in Tickera's settings in WordPress. No show uses Tickera, so none is
+  needed. The keys let an app read ticket buyers' details.
 - Company owner: sends Zeffy the written question in design open question 6, from the Zeffy account she owns, with
   the maintainer, who has full access to it as a user, drafting it if she wants. No answer within three weeks counts
   as a no.
@@ -80,7 +81,9 @@ These need doing whatever else is under way, most of them before Previews & Pair
   announced as coming, with redesign.authenticgrooves.com only if increment 3 has landed, and never with the
   workers.dev address.
 - Maintainer: the Elementor Pro and Tickera renewal dates, recorded in the prerequisites, and a decision with the AG
-  team on whether to renew each or let it lapse. Tickera serves nothing after Previews & Pairings.
+  team on whether to renew each or let it lapse. No show uses Tickera, so nothing needs it renewed. An expired
+  Tickera licence keeps the site's events, orders and attendees, and stops check-in through its app and its updates
+  ([Tickera](https://tickera.com/tickera-documentation/happens-licence-expires/)).
 - Maintainer: in Sanity's Manage, whether the project sits in an Authentic: Grooves organization, moving it into one if
   not, and when the Growth trial ends, recorded in the prerequisites.
 
@@ -152,7 +155,7 @@ on 22 December 2026 after the maintainer set up the accounts.
   the steps in this epic: the pay-or-give page in increment 2, the DNS move in increment 3, the links to Zeffy or the
   alternative and the WooCommerce shop closing in increment 8, the checkout closing in increment 9, the Now list, and
   security updates to WordPress and its plugins, which the maintainer applies as they come, after a backup.
-- No show after Previews & Pairings uses Tickera, for sales or registrations.
+- No show uses Tickera, for sales, registrations or checking people in.
 - No records about people enter this repository or the agent's workspace: orders, attendee lists, donor records,
   sign-ups and form entries. The maintainer exports them straight onto his own computer, outside this repository, into
   a folder the agent never reads, and the company owner holds the one backup copy.
@@ -332,8 +335,9 @@ whether the Stripe donation link stays.
 ### Deliberately not
 
 - Cutover. authenticgrooves.com and www still point at the droplet.
-- Routing the old site through Cloudflare's proxy before Previews & Pairings is over, because Cloudflare's checks
-  could get between Tickera's check-in app and WordPress (*Inferred*).
+- Routing the old site through Cloudflare's proxy before Previews & Pairings is over. The show's reservation link
+  lives on the old site's events page until then, and a wrong proxy setting can break WordPress's pages or its admin
+  (*Inferred*).
 - A Web Analytics snippet in WordPress, which would be one more change to the old site.
 - Moving the registration away from GoDaddy, which waits for increment 11.
 - Any mail record. The old site may send ticket and order emails from the domain, and a strict SPF or DMARC record
@@ -350,8 +354,8 @@ design's guess that most visitors use phones.
 ### How you know it worked
 
 - A public lookup shows Cloudflare's nameservers for authenticgrooves.com.
-- The old site loads exactly as before at authenticgrooves.com and www, including its checkout and the WordPress
-  admin.
+- The old site loads exactly as before at authenticgrooves.com and www, including its checkout, its events page and
+  the reservation link on it, and the WordPress admin.
 - If the old site is proxied, a week of its visits in Web Analytics shows the split between phones and desktops.
 - redesign.authenticgrooves.com loads the preview site over HTTPS, under the new-site banner, and its responses carry
   the header that keeps search engines away. The workers.dev address still answers after the next rebuild.
@@ -685,8 +689,8 @@ Either way, gifts keep going through Fractured Atlas, and a show never switches 
 Zeffy does not depend on the new site, because the old site can link to it as easily as the new one, so it lands
 whenever Zeffy says yes and nothing in the code waits for it. Moving tickets and merch to it takes them off WordPress
 plugins before cutover and ends card fees on them. Tickets come before the store because they race the on-sale date,
-and the store waits on its stock test and the lawyer. No show after Previews & Pairings uses Tickera, so whatever
-sells the next show's tickets has to be ready before they go on sale.
+and the store waits on its stock test and the lawyer. No show uses Tickera, so whatever sells the next show's
+tickets has to be ready before they go on sale.
 
 ### How you know it worked
 
@@ -726,8 +730,8 @@ sells the next show's tickets has to be ready before they go on sale.
 - The last pass over the old site: the maintainer compares it with the freeze copy, using the dates WordPress's
   public lists give each page and file, and brings across whatever changed, with photos from their original uploads.
   A change goes in as a new draft over any item nobody has edited in Sanity, an item changed on both sides is listed
-  for the content lead to settle, and any address made since the freeze, such as a new Tickera event, joins the
-  address list. The Done entry lists the changes.
+  for the content lead to settle, and any address made since the freeze, such as a new event page, joins the address
+  list. The Done entry lists the changes.
 - The address list's new-home column complete, pages left behind included, and each old web address with where it
   leads committed to the repository, without the walkthrough's notes.
 - The redirect file, written by the build from those addresses and from what is published: a permanent (301) redirect
@@ -772,8 +776,8 @@ sells the next show's tickets has to be ready before they go on sale.
 ### Deliberately not
 
 - Any change to what authenticgrooves.com points at.
-- A cutover while a show still takes sales or registrations, or checks people in, through Tickera, so none before
-  Previews & Pairings is over, or in the final week of any show's ticket sales, whoever sells them.
+- A cutover in the final week of any show's ticket sales or registrations, whoever takes them, so none from 3 to
+  10 January 2027.
 - A cutover with any launch-set page unpublished.
 
 ### Why this shape
@@ -793,7 +797,8 @@ be fixed under pressure.
 
 ### Needs from you
 
-- AG team: the cutover date, after Previews & Pairings and away from the final week of any show's ticket sales.
+- AG team: the cutover date, after Previews & Pairings and away from the final week of any show's ticket sales or
+  registrations.
 - Content lead, company owner and maintainer: the phone check and the agreement.
 
 ## 10. Cutover
@@ -854,7 +859,7 @@ Once the rollback window has closed, with nothing needing rolling back:
 - The Elementor Pro and Tickera renewals cancelled by the maintainer.
 - The Stripe and PayPal keys and webhooks the old plugins used, revoked by the maintainer.
 - The redesign.authenticgrooves.com redirect made permanent (301).
-- The droplet deleted, which takes WordPress, Tickera and its check-in keys with it.
+- The droplet deleted, which takes WordPress and Tickera with it.
 - The DigitalOcean DNS zone removed.
 - The domain's registration transferred from GoDaddy to Cloudflare Registrar by the maintainer, after unlocking it at
   GoDaddy, whose transfer steps also turn off its domain privacy and any Domain Protection

@@ -10,8 +10,13 @@ company publish without touching layout, HTML or CSS.
 Corrected on 5 November 2026: until then, the company was recorded here as a 501(c)(3) already
 ([decision record 0001](decisions/0001-not-yet-a-501c3.md)).
 
-Facts about the current site were observed on 2 November 2026 and checked again on 22 December 2026, and what the AG
-team said comes from its meeting on 5 November 2026 and from what the maintainer reported on 22 December 2026.
+Corrected on 23 December 2026: until then, Previews & Pairings was recorded here as taking registrations through
+Tickera. It takes them through a Google Form, and no later show was to use Tickera either, so none does
+([decision record 0005](decisions/0005-previews-and-pairings-without-tickera.md)).
+
+Facts about the current site were observed on 2 November 2026 and checked again on 22 December 2026, with the events
+page's reservation link observed on 23 December 2026. What the AG team said comes from its meeting on
+5 November 2026 and from what the maintainer reported on 22 and 23 December 2026.
 Everything about the new site is decided, apart from the open questions at the end and the details of
 its design, which the AG team settles from mock-ups. So far only the event list and the event pages are built.
 Anything marked *Inferred* is a guess that still needs confirming.
@@ -105,17 +110,16 @@ his regular attention is a cost.
   the maintainer's last pass before cutover carry them across. Until cutover the pay-or-give page and the ticket and
   store links live in both places, and everything else is entered once, on the old site. Beyond the AG team's edits,
   the old site changes only through the delivery plan's steps: the pay-or-give page and the links to the new payment
-  services, its WooCommerce shop closing once the new store opens, the DNS move, deleting unused Tickera check-in
-  keys, and security updates to WordPress and its plugins, which the maintainer applies as they come, after a backup.
-- Cutover comes once the launch set is published, the content lead, the company owner and the maintainer agree, no
-  show is taking sales or registrations or checking people in through Tickera, and it is not the final week of any
-  show's ticket sales, whoever sells them.
+  services, its WooCommerce shop closing once the new store opens, the DNS move, deleting Tickera's check-in keys,
+  and security updates to WordPress and its plugins, which the maintainer applies as they come, after a backup.
+- Cutover comes once the launch set is published, the content lead, the company owner and the maintainer agree, and
+  it is not the final week of any show's ticket sales or registrations, whoever takes them.
 - Sample content never reaches Sanity's production dataset. It lives in the repository's test fixtures and on the
   style sample page, labelled as sample, so the public preview site never shows a show that does not exist.
 - Cutover happens only when the content lead, the company owner and the maintainer have all agreed, and it can be
   reversed quickly through steps written down and rehearsed beforehand.
 - Previews & Pairings, on 9 and 10 January 2027, never depends on the new site being ready. It takes free
-  registrations through Tickera on the old site and sells no tickets.
+  registrations through a Google Form, linked from the old site's events page, and sells no tickets.
 - Zeffy carries money only once it accepts the company: it verifies the account with the company described
   accurately, as an LLC working toward 501(c)(3) status, or says yes in writing. Zeffy's eligibility page asks for a
   nonprofit or registered charity, though not 501(c) status, lets nonprofits still waiting for that status start, and
@@ -214,9 +218,10 @@ spacing. Images placed in a row of columns come in at different sizes. Buttons c
 so they get drawn into Canva images instead. Past community performances have to be moved down the page by hand, and
 on a phone the three columns of upcoming events stack into a long scroll.
 
-Money moves through several systems. Tickera sells the company's own shows, a venue sells some (Collections on AXS),
-and some tickets go straight through Stripe. Donations arrive through a Stripe donation link and through Fractured
-Atlas, the company's fiscal sponsor, which keeps 8% of each gift
+Money moves through several systems. Tickera has sold the company's own shows, though none uses it now
+([decision record 0005](decisions/0005-previews-and-pairings-without-tickera.md)), a venue sells some (Collections on
+AXS), and some tickets go straight through Stripe. Donations arrive through a Stripe donation link and through
+Fractured Atlas, the company's fiscal sponsor, which keeps 8% of each gift
 ([Fractured Atlas](https://fracturedatlas.zendesk.com/hc/en-us/articles/115001290913-Administrative-Fees)). Gifts
 through Fractured Atlas are tax-deductible to the extent permitted by law. Gifts through the Stripe link go to the
 company directly (*Inferred*), so they are not. A WooCommerce shop lists 25 products from $5 to $40, most with size
@@ -275,10 +280,10 @@ made in more than one place, which is part of why the look is fiddly to change (
   to Pay on a phone at the door and the merch table
   ([Zeffy in person](https://support.zeffy.com/accept-in-person-payments-with-a-card-reader-or-a-qr-code-8n6vm)), and
   registrations for classes and programs. Gifts move to it only once the company has its own 501(c)(3).
-- While Zeffy answers, nothing new is set up. Tickets and merch keep selling through Tickera and WooCommerce on the
-  old site, payments in person carry on as they do now, and gifts go through Fractured Atlas. On the new site, an
-  upcoming show of the company's own can have no ticket link yet, and its page then says tickets are coming. The
-  store link in site settings can stay empty too, and the merch page then says merch is sold at shows
+- While Zeffy answers, nothing new is set up. Merch keeps selling through WooCommerce on the old site, payments in
+  person carry on as they do now, and gifts go through Fractured Atlas. No show sells through Tickera. On the new
+  site, an upcoming show of the company's own can have no ticket link yet, and its page then says tickets are
+  coming. The store link in site settings can stay empty too, and the merch page then says merch is sold at shows
   ([decision record 0002](decisions/0002-zeffy-without-interim-services.md)).
 - If Zeffy says in writing that it cannot take the company, or has not answered within three weeks of the written
   question, or takes it only through another organization's 501(c)(3) and the AG team holds off, as it said it would
@@ -520,17 +525,21 @@ this repository or the agent's workspace. Stripe and Fractured Atlas keep their 
   reported that the AG team was fine with the dates passing, and the cut-off was dropped
   ([decision record 0004](decisions/0004-both-sites-side-by-side.md)). The AG team may announce the new site at
   Previews & Pairings on 9 and 10 January 2027.
-- Previews & Pairings never depends on the new site. It takes free registrations through Tickera on the old site, so
-  cutover follows it. No show after it uses Tickera, for sales or registrations, and a show never switches service
-  once its sales have started.
+- Previews & Pairings never depends on the new site. It takes free registrations through a Google Form, linked from
+  the old site's events page, and its flyer sends people to the old site. Cutover cannot fall in the final week of
+  its registrations, 3 to 10 January 2027 (*Inferred*: they stay open until the show), and is expected after the show
+  in any case, because the launch set cannot be ready before then (*Inferred*). No show uses Tickera, for sales,
+  registrations or checking people in, and a show never switches service once its sales or registrations have
+  started.
 - A launch set has to be published before cutover: the home page, the Create, Collaborate and Connect pages, the
   pay-or-give page, about, merch and contact. Every other page the AG team keeps is published at cutover if it is
   ready, and otherwise waits as an unpublished draft, its old web address redirecting temporarily to the nearest new
   page.
 - DNS moves to Cloudflare first, with the records copied across from DigitalOcean, and the old site carries on
-  unchanged behind it, its records unproxied until after Previews & Pairings, so Cloudflare's checks cannot get between
-  Tickera's check-in app and WordPress (*Inferred*). Undoing the move means setting the nameservers back to
-  DigitalOcean's, whose zone stays untouched until the old site is retired, and takes as long as the move. Cutover
+  unchanged behind it, its records unproxied until after Previews & Pairings, whose reservation link lives on the old
+  site's events page until the show. A wrong proxy setting can break WordPress's pages or its admin (*Inferred*).
+  Undoing the move means setting the nameservers back to DigitalOcean's, whose zone stays untouched until the old site
+  is retired, and takes as long as the move. Cutover
   then attaches the new site to authenticgrooves.com and www in Cloudflare. Rolling back removes them again, switches
   the redesign redirect off and restores the old server's records, whose values are written down beforehand
   (*Inferred*: the rehearsal before cutover confirms the switching steps, though not WordPress itself, which only
@@ -540,8 +549,7 @@ this repository or the agent's workspace. Stripe and Fractured Atlas keep their 
   if that comes first, so every open order is sent before the switch, and at the switch the old site's shop pages go
   into WooCommerce's coming-soon mode. From then until Zeffy's store opens, merch is sold in person and the merch
   page says so.
-- No cutover happens while a show still takes sales or registrations, or checks people in, through Tickera, because
-  Tickera needs the old site at the domain, nor in the final week of any show's ticket sales, whoever sells them.
+- No cutover happens in the final week of any show's ticket sales or registrations, whoever takes them.
 - At cutover, every old web address that moves redirects permanently to its new home, and a held-back page's
   temporarily until the page is published. Pages go to their new pages, products and product categories to the merch
   page, events to their new page or the Create or Collaborate page, ticket templates to the Create page, the PDF
@@ -558,7 +566,7 @@ this repository or the agent's workspace. Stripe and Fractured Atlas keep their 
   week before the certificate it last renewed expires, because the certificate cannot renew once the domain points
   elsewhere (*Inferred*). The droplet serves rollback only: WordPress builds its links from its configured
   web address, so it cannot be browsed properly at any other one.
-- Tickera's check-in app keys are deleted once the last show that used Tickera is over, and any unused key sooner.
+- No show uses Tickera, so none of its check-in app keys is needed, and the maintainer deletes them all.
 - After the rollback window, the Elementor Pro and Tickera renewals are cancelled, the Stripe and PayPal keys and
   webhooks the old plugins used are revoked, the droplet is deleted, and the DigitalOcean DNS zone is removed. The
   domain's registration then moves to Cloudflare, and the GoDaddy account closes once the transfer completes.
@@ -680,9 +688,8 @@ code change for the maintainer working with an agent.
    the extent permitted by law and keeps 8%, or directly to the company as well, which is not deductible and costs card
    fees? And does the Stripe donation link stay? For the AG team.
 5. Will a venue sell the tickets for Collections on 21 March 2027, as AXS did in 2026, and if not, when do they go on
-   sale? No show after Previews & Pairings uses Tickera, so they sell on Zeffy, on the alternative if Zeffy says no,
-   or on the venue's ticketing. Previews & Pairings itself takes free registrations through Tickera. For the AG team,
-   now.
+   sale? No show uses Tickera, so they sell on Zeffy, on the alternative if Zeffy says no, or on the venue's
+   ticketing. Previews & Pairings itself takes free registrations through a Google Form. For the AG team, now.
 6. Will Zeffy take the company as it is now, counting the LLC as a nonprofit? By 22 December 2026 the company had a
    Zeffy account, set up as an organization working toward 501(c)(3) status, whose bank and identity check said it
    could accept payments. Whether its setup described the company as an LLC was not confirmed. So a written question

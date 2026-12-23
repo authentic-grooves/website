@@ -2,7 +2,10 @@
 
 Date: 22 December 2026
 
-Status: Accepted on 22 December 2026, when the maintainer approved it, the agent's proposals marked below included
+Status: Accepted on 22 December 2026, when the maintainer approved it, the agent's proposals marked below included.
+Superseded in part on 23 December 2026 by [decision record 0005](0005-previews-and-pairings-without-tickera.md), which
+drops the Tickera condition for cutover and turns the rule that no show after Previews & Pairings uses Tickera into a
+rule that no show uses it.
 
 ## Context
 
