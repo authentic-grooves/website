@@ -30,18 +30,24 @@ npm ci
 
 In `site/`:
 
-- `npm run dev` serves the site at http://localhost:4321/events/, with the events published in Sanity. To see the
-  sample events instead, set `AG_CONTENT_SOURCE` to `sample-fixtures` first, in PowerShell with
-  `$env:AG_CONTENT_SOURCE = 'sample-fixtures'`.
+- `npm run dev` serves the site at http://localhost:4321/events/, with the events published in Sanity.
+- `npm run dev:sample` serves the same address with the made-up sample events from `site/tests/fixtures/` instead.
 - `npm run build` builds the site from Sanity into `site/dist/`, which is what Cloudflare serves.
-- `npm test` builds the site from the made-up sample events in `site/tests/fixtures/` into `site/dist-sample/`, then
-  checks the built pages, the header and redirect files, and the Worker configuration.
+- `npm run lint` runs ESLint over the code, and fails on any warning.
+- `npm test` builds the site from the sample events into `site/dist-sample/`, then checks the built pages, the header
+  and redirect files, and the Worker configuration.
+- `npm run test:headers` serves the sample build with `wrangler dev`, with no Cloudflare sign-in, and checks that each
+  preview address gets the noindex header and authenticgrooves.com and www do not.
 - `npm run test:accessibility` scans the sample build with axe at 360 px and 1280 px wide. Run
   `npx playwright install chromium` once before the first scan, which downloads the browser it uses.
 
 In `studio/`:
 
 - `npm run dev` runs the Studio at http://localhost:3333, where you sign in with your Sanity account.
+- `npm run lint` runs ESLint over the Studio's code, and fails on any warning.
+- `npm test` checks the Event form's own rules: the web address pattern, and the flyer description whenever there is
+  a flyer.
+- `npm run schema:validate` checks the content types with Sanity's schema check, with no sign-in.
 - `npm run build` builds the Studio into `studio/dist/`, with no sign-in.
 
 GitHub runs the same checks, and the Studio build, on every push.

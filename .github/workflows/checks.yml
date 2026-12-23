@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   site:
-    name: Site tests and accessibility scan
+    name: Site lint, tests, header check and accessibility scan
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -26,12 +26,15 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci
+      - run: npm run lint
       - run: npm test
+      # wrangler dev, locally, with no login and Wrangler's metrics off.
+      - run: npm run test:headers
       - run: npx playwright install --with-deps chromium
       - run: npm run test:accessibility
 
   studio:
-    name: Studio build
+    name: Studio lint, tests, schema check and build
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -46,4 +49,7 @@ jobs:
           cache: npm
           cache-dependency-path: studio/package-lock.json
       - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run schema:validate
       - run: npm run build

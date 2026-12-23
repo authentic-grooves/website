@@ -29,6 +29,14 @@ const spring = {
   venueName: 'Sample Studio Two',
 };
 
+const hostile = {
+  title: 'Sample: Hostile Description Check',
+  path: 'events/sample-hostile-description-check',
+  text:
+    'Sample text that looks like code: <img src=x onerror=alert(1)> <script>alert(1)</script> a javascript link, ' +
+    'a data link and a link with quotes.',
+};
+
 const textOf = (element) => element.textContent.replace(/\s+/g, ' ').trim();
 
 function insideMain(element) {
@@ -102,11 +110,30 @@ test('the event list shows upcoming events, soonest first, each with its date an
   const items = main.querySelectorAll('li');
   assert.deepEqual(
     items.map((item) => textOf(item.querySelector('a'))),
-    [winter.title, spring.title],
+    [winter.title, spring.title, hostile.title],
   );
   assert.equal(items[0].querySelector('a').getAttribute('href'), `/${winter.path}/`);
   assert.equal(textOf(items[0].querySelector('time')), winter.when);
   assert.match(textOf(items[1]), new RegExp(spring.venueName));
+});
+
+// The description goes into the page with set:html (src/pages/events/[slug].astro), so an editor's text must arrive as
+// text and only http, https and mailto links may become links (src/events/description.js).
+test('a description holding HTML-looking text and hostile links shows them as text, with nothing executable', () => {
+  const page = readPage(hostile.path);
+  const description = page.querySelector('main .description');
+  assert.equal(textOf(description), hostile.text);
+  assert.equal(page.querySelectorAll('script, img, iframe, object, embed').length, 0);
+  for (const element of page.querySelectorAll('*')) {
+    const handlers = Object.keys(element.attributes).filter((name) => /^on/i.test(name));
+    assert.deepEqual(handlers, [], `event handler attribute on <${element.rawTagName}>`);
+  }
+  for (const link of page.querySelectorAll('[href]')) {
+    assert.match(link.getAttribute('href'), /^(https?:|mailto:|\/|#)/, 'only web, email and same-site links');
+  }
+  const [quoted] = description.querySelectorAll('a');
+  assert.equal(quoted.getAttribute('href'), 'https://example.com/" onmouseover="alert(1)');
+  assert.equal(description.querySelectorAll('a').length, 1, 'the javascript: and data: links are plain text');
 });
 
 test('a past sample event is neither listed nor given a page', () => {

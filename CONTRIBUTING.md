@@ -2,7 +2,7 @@
 
 This repository holds the code and the planning documents for the Authentic: Grooves website. The site's words,
 photos and events are edited by the company in Sanity, so a correction to what the site says goes to the company
-through the contact address on the site.
+through the contact address on authenticgrooves.com.
 
 To propose a change to the code or the documents:
 

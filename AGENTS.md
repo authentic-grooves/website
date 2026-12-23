@@ -169,16 +169,25 @@ Where things live:
   `public/_redirects` go to Cloudflare as they are, and `wrangler.jsonc` configures the Worker.
 - `site/tests/` holds the checks. `site/tests/fixtures/` holds the sample events, which are made up, labelled Sample,
   and never go into Sanity or `site/public/`.
-- `studio/` is the Sanity Studio, a separate npm package. `schemaTypes/` holds the content types.
+- `studio/` is the Sanity Studio, a separate npm package. `schemaTypes/` holds the content types, with the Event
+  form's own validators in `schemaTypes/rules.js`, and `tests/` checks those validators.
+- Each package has its own ESLint configuration in `eslint.config.js`.
 - `.github/workflows/checks.yml` runs the checks on every push.
 
 Commands, using Node 24.24.0 from each package's `.nvmrc`, after `npm ci` in `site/` and in `studio/`:
 
+- In both packages, `npm run lint` runs ESLint and fails on any warning.
 - In `site/`, `npm test` builds the site from the sample events into `site/dist-sample/` and checks the built pages,
   the header and redirect files, and the Worker configuration.
+- In `site/`, `npm run test:headers` builds the sample site and serves it with `wrangler dev`, locally with no login,
+  and checks the `X-Robots-Tag` header for each address by its `Host` header.
 - In `site/`, `npm run test:accessibility` runs the axe scan at 360 px and 1280 px. It needs
   `npx playwright install chromium` once.
+- In `site/`, `npm run dev:sample` runs the dev server with the sample events, setting `AG_CONTENT_SOURCE` for that
+  command only. Never tell anyone to set the variable in their shell, because it then turns `npm run build` into a
+  sample build.
 - In `site/`, `npm run build` builds from Sanity's published content into `site/dist/`.
+- In `studio/`, `npm test` runs the validator tests, and `npm run schema:validate` runs `sanity schema validate`.
 - In `studio/`, `npm run build` builds the Studio. It needs no sign-in.
 
 The build reads published content only, with no token. Sample events reach a build only when `AG_CONTENT_SOURCE` is
@@ -190,4 +199,4 @@ because routes in the file replace the dashboard's on every deploy. `workers_dev
 
 Dependencies are exact versions with each lockfile committed. npm runs a dependency's install script only when the
 `allowScripts` field in that package's `package.json` approves it, so a new one is reviewed and then approved with
-`npm install-scripts approve`.
+[`npm install-scripts approve`](https://docs.npmjs.com/cli/v11/commands/npm-install-scripts).

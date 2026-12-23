@@ -2,11 +2,9 @@
 // "Delivers", a subset of docs/design.md, "What editors fill in". Titles and help text are written for editors who are
 // not web developers: the content lead's first event is meant to take under fifteen minutes, unaided.
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { checkFlyerDescription, checkWebAddress } from './rules.js';
 
 const DENVER = 'America/Denver';
-
-// Lowercase letters, numbers and single hyphens, which is what Generate makes from the title.
-const WEB_ADDRESS = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const denverDate = new Intl.DateTimeFormat('en-US', {
   timeZone: DENVER,
@@ -26,7 +24,11 @@ export const eventType = defineType({
     defineField({
       name: 'title',
       title: 'Title',
-      description: 'The name of the event, as people will see it on the website.',
+      // A publish starts a rebuild through Sanity's webhook and a Cloudflare deploy hook, and the event appears "within
+      // a few minutes of publishing" (delivery plan, increment 1, "Delivers" and "How you know it worked").
+      description:
+        'The name of the event, as people will see it on the website. When you click Publish, the website shows ' +
+        'your changes within a few minutes.',
       type: 'string',
       validation: (rule) => rule.required().error('Give the event a title.'),
     }),
@@ -39,20 +41,16 @@ export const eventType = defineType({
       type: 'slug',
       // Sanity checks that no other event has the same web address (https://www.sanity.io/docs/studio/slug-type).
       options: { source: 'title', maxLength: 96 },
-      validation: (rule) =>
-        rule
-          .required()
-          .error('Click Generate to make the web address.')
-          .custom((slug) =>
-            !slug?.current || WEB_ADDRESS.test(slug.current)
-              ? true
-              : 'Use only lowercase letters, numbers and hyphens. Clicking Generate fixes this.',
-          ),
+      validation: (rule) => rule.required().error('Click Generate to make the web address.').custom(checkWebAddress),
     }),
     defineField({
       name: 'start',
       title: 'Start date and time',
-      description: 'When the event starts, in Denver time.',
+      // An event is upcoming through the whole of its start day in Denver, judged when the site is built
+      // (site/src/events/upcoming.js). It comes off at the first build after that day, so the help promises no time.
+      description:
+        'When the event starts, in Denver time. The website lists the event through the end of that day, then ' +
+        'takes it off the next time the website updates.',
       type: 'datetime',
       // The Studio always shows Denver time, and Sanity stores the moment in UTC
       // (https://www.sanity.io/docs/studio/datetime-type, displayTimeZone and allowTimeZoneSwitch).
@@ -77,10 +75,10 @@ export const eventType = defineType({
       name: 'description',
       title: 'Description',
       // Pasted text keeps headings, bold, italics, lists and links, and loses fonts and sizes (docs/design.md,
-      // "Editing").
+      // "Editing"). The styles below offer three levels of heading.
       description:
-        'What the event is about. You can paste from Word: headings, bold, italics, lists and links stay, and ' +
-        'fonts and sizes are dropped.',
+        'What the event is about. You can paste from Word: up to three levels of heading, bold, italics, lists ' +
+        'and links stay, and fonts and sizes are dropped.',
       type: 'array',
       of: [
         defineArrayMember({
@@ -111,7 +109,11 @@ export const eventType = defineType({
                   defineField({
                     name: 'href',
                     title: 'Web address or email',
-                    description: 'A web address starting https://, or an email address starting mailto:',
+                    // Matches the schemes below, which are also the only ones the site turns into links
+                    // (site/src/events/description.js).
+                    description:
+                      'Paste the web address, like https://example.com/tickets. For an email link, type mailto: ' +
+                      'and then the address, like mailto:hello@example.com.',
                     type: 'url',
                     validation: (rule) =>
                       rule.required().uri({ scheme: ['http', 'https', 'mailto'] }),
@@ -136,10 +138,7 @@ export const eventType = defineType({
           description: 'Say in a sentence what the flyer shows, for people who cannot see it. Screen readers read this.',
           type: 'string',
           // Alt text is required whenever there is an image (docs/design.md, "What counts as working").
-          validation: (rule) =>
-            rule.custom((alt, context) =>
-              !context.parent?.asset || alt?.trim() ? true : 'Describe the flyer for people who cannot see it.',
-            ),
+          validation: (rule) => rule.custom(checkFlyerDescription),
         }),
       ],
     }),

@@ -8,9 +8,12 @@
   "packageManager": "npm@11.21.3",
   "scripts": {
     "dev": "astro dev",
+    "dev:sample": "node tests/dev-sample.js",
     "build": "astro build",
     "preview": "astro preview",
+    "lint": "eslint --max-warnings 0 .",
     "test": "node --test \"tests/*.test.js\"",
+    "test:headers": "node tests/build-sample.js && node --test \"tests/served-headers/*.test.js\"",
     "test:accessibility": "node tests/build-sample.js && playwright test"
   },
   "dependencies": {
@@ -21,7 +24,11 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "globals": "17.15.1",
     "node-html-parser": "9.0.22",
     "wrangler": "4.177.0"
   },

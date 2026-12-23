@@ -14,3 +14,11 @@
 - A Sanity Studio with one content type, Event.
 - Checks on every push: the pages built from sample events, the Cloudflare files, an accessibility scan at 360 px
   and 1280 px wide, and a Studio build.
+- Checks that an event description holding HTML-looking text or unsafe links shows them as text, on its own and in
+  the built page.
+- A check that serves the sample build with `wrangler dev` and confirms each preview address gets the noindex header
+  and authenticgrooves.com and www do not.
+- Tests for the Event form's own rules, the web address pattern and the flyer description, and Sanity's schema check,
+  on every push.
+- ESLint in the site and the Studio, run on every push with `npm run lint`.
+- `npm run dev:sample`, which serves the site with the sample events without changing anything for the next command.

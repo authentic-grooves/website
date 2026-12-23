@@ -43,7 +43,8 @@ function stripJsonComments(text) {
   return out;
 }
 
-test('_headers keeps exactly the preview addresses out of search engines', () => {
+// These two read the file. tests/served-headers/ checks the responses wrangler dev gives for each address.
+test('the _headers file gives noindex rules for exactly the preview addresses', () => {
   const rules = parseHeaders(read('public/_headers'));
   const noindex = rules.filter((rule) => rule.headers.some((h) => /^X-Robots-Tag:\s*noindex$/i.test(h)));
   assert.deepEqual(noindex.map((rule) => rule.pattern).sort(), [
@@ -53,7 +54,7 @@ test('_headers keeps exactly the preview addresses out of search engines', () =>
   ]);
 });
 
-test('_headers has no rule that could follow the site onto authenticgrooves.com or www', () => {
+test('the _headers file has no rule that could follow the site onto authenticgrooves.com or www', () => {
   for (const { pattern } of parseHeaders(read('public/_headers'))) {
     assert.ok(pattern.startsWith('https://'), `a path-only rule such as ${pattern} applies on every domain`);
     const host = new URL(pattern.replace(/:\w+/g, 'x')).hostname;

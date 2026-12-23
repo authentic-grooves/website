@@ -8,12 +8,20 @@
   "packageManager": "npm@11.21.3",
   "scripts": {
     "dev": "sanity dev",
-    "build": "sanity build"
+    "build": "sanity build",
+    "lint": "eslint --max-warnings 0 .",
+    "test": "node --test \"tests/*.test.js\"",
+    "schema:validate": "sanity schema validate"
   },
   "dependencies": {
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sanity": "7.1.0",
     "styled-components": "6.7.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1"
   }
 }
