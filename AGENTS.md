@@ -193,6 +193,11 @@ Commands, using Node 24.24.0 from each package's `.nvmrc`, after `npm ci` in `si
 The build reads published content only, with no token. Sample events reach a build only when `AG_CONTENT_SOURCE` is
 `sample-fixtures`, that build goes to `site/dist-sample/` rather than `site/dist/`, and a Cloudflare build refuses it.
 
+Cloudflare's Workers Builds builds `site/` from `main` on every push to it and whenever something is published in
+Sanity, and serves it at website.authentic-grooves.workers.dev, kept out of search engines. The Studio is hosted by
+Sanity at https://authentic-grooves.sanity.studio, and a signed-in administrator deploys it with `npx sanity deploy`
+from `studio/`.
+
 `site/wrangler.jsonc` must never gain a `route` or `routes` key. Domains are attached in Cloudflare's dashboard,
 because routes in the file replace the dashboard's on every deploy. `workers_dev` and `preview_urls` stay set to
 `true`.

@@ -52,6 +52,15 @@ In `studio/`:
 
 GitHub runs the same checks, and the Studio build, on every push.
 
+## How it gets online
+
+Cloudflare builds the site from `site/` on every push to `main`, and again whenever something is published in
+Sanity. It serves the result at https://website.authentic-grooves.workers.dev, kept out of search engines. Domains are
+attached to the site in Cloudflare's dashboard, never in `site/wrangler.jsonc`.
+
+The Studio is hosted by Sanity at https://authentic-grooves.sanity.studio. A signed-in Sanity administrator deploys it
+with `npx sanity deploy` from `studio/`.
+
 ## Where things are
 
 - [docs/design.md](docs/design.md) says what is being built, why, and what has to be true.

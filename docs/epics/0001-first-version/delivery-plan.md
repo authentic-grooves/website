@@ -1,6 +1,6 @@
 # Delivery plan: first version
 
-Status: Proposed
+Status: In progress
 
 The epic replaces the WordPress site at authenticgrooves.com with the site [docs/design.md](../../design.md)
 describes. The new site is built while the old one keeps running, and the two run side by side until cutover, the new
@@ -39,7 +39,7 @@ redirect file is code too.
 
 ## Increments
 
-- [ ] 1. One real event, end to end
+- [ ] 1. One real event, end to end (open: the content lead's Sanity test, and a second person on each account)
 - [ ] 2. The pay-or-give page on the old site
 - [ ] 3. DNS on Cloudflare
 - [ ] 4. Old content copied and sorted
@@ -56,9 +56,19 @@ Increments 2, 3 and 4 run alongside the code increments. Increment 3 lands eithe
 team can give redesign.authenticgrooves.com at Previews & Pairings, or after Sunday 10 January 2027, and not in the
 five days before the show. The content is frozen, so increment 4 can start now, and increments 6 and 7 import from its
 copy. Increment 5's mock-ups live on the maintainer's computer, so they can start before increment 1 is done.
-Increment 8's setup can start now, though nothing in it takes money before Zeffy's yes in writing, and its tickets
-have to be ready before the next show that sells them goes on sale. Increment 12 can land any time after increment 3,
-once the AG team has chosen.
+Increment 8 can start now and take money, apart from the store, because Zeffy has accepted the company
+([decision record 0006](../../decisions/0006-zeffys-approval-counts-as-its-yes.md)), and its tickets have to be ready
+before the next show that sells them goes on sale. Increment 12 can land any time after increment 3, once the AG team
+has chosen.
+
+From 23 December 2026 to about 5 January 2027 the AG team is away, and it has given the maintainer permission to do
+its parts of the work meanwhile. He does the old site's items on the Now list, increment 3, increment 4's copy with a
+proposed decision for each page for the AG team to confirm, and increment 5's mock-ups. What measures the AG team, or
+is its own choice, waits for it: the content lead's Sanity test, a second person on each account, the walkthrough's
+decisions, the choice of a design direction, and each person's check of the content about them. Increment 6 starts
+after the content lead's test and the AG team's choice of direction. Her session, with the company owner, is planned
+for about a week after their return: the Sanity test first, unaided and timed, then the design directions and a short
+list of yes-or-no questions.
 
 ## Now
 
@@ -71,15 +81,12 @@ These need doing whatever else is under way, most of them before Previews & Pair
   22 December 2026 still led to AXS's page for Collections 2026.
 - Maintainer: delete every Tickera check-in key, in Tickera's settings in WordPress. No show uses Tickera, so none is
   needed. The keys let an app read ticket buyers' details.
-- Company owner: sends Zeffy the written question in design open question 6, from the Zeffy account she owns, with
-  the maintainer, who has full access to it as a user, drafting it if she wants. No answer within three weeks counts
-  as a no.
 - AG team: who sells the tickets for Collections, on 21 March 2027, and when they go on sale (design open question 5).
 - AG team: whether a merch table runs at Previews & Pairings. If one does and the lawyer has not answered, the content
   lead tells whoever runs it that merch is sold at a price and gifts go through Fractured Atlas.
-- AG team: whether and how to announce the new site at Previews & Pairings, decided by Monday 4 January 2027. It is
-  announced as coming, with redesign.authenticgrooves.com only if increment 3 has landed, and never with the
-  workers.dev address.
+- AG team: whether and how to announce the new site at Previews & Pairings, decided on the AG team's return, about
+  5 January 2027. It is announced as coming, with redesign.authenticgrooves.com only if increment 3 has landed, and
+  never with the workers.dev address.
 - Maintainer: the Elementor Pro and Tickera renewal dates, recorded in the prerequisites, and a decision with the AG
   team on whether to renew each or let it lapse. No show uses Tickera, so nothing needs it renewed. An expired
   Tickera licence keeps the site's events, orders and attendees, and stops check-in through its app and its updates
@@ -90,7 +97,7 @@ These need doing whatever else is under way, most of them before Previews & Pair
 ## Prerequisites
 
 Checked on 2 November 2026, updated on 5 November 2026 after the AG team's meeting and the maintainer's read, and
-on 22 December 2026 after the maintainer set up the accounts.
+on 22 December 2026 after the maintainer set up the accounts. The Zeffy rows were updated on 23 December 2026.
 
 | Prerequisite | Needed by | State |
 |---|---|---|
@@ -113,8 +120,8 @@ on 22 December 2026 after the maintainer set up the accounts.
 | File access to the droplet, such as SSH or SFTP, for the media download, the certificate check and the final backup | 3, 4, 10 | Not checked |
 | A folder on the maintainer's computer, outside this repository, for the copy, the photo archive and the pages left behind, which the agent may read | 4 | Not set up |
 | A separate folder on the maintainer's computer for the records about people and the final backup, which the agent never reads, with its one backup copy held by the company owner | 10 | Not set up |
-| Zeffy's yes in writing that it takes the company as an LLC working toward 501(c)(3) status | 8 | The account was set up by 22 December 2026, as an organization working toward 501(c)(3) status, and its bank and identity check said it could accept payments. It has no campaign yet. Whether its setup described the company as an LLC is not confirmed, so the written question is still to be sent (see Now). No campaign takes money before a yes. Design open question 6 |
-| The choice of an alternative, if Zeffy says it cannot take the company, has not answered within three weeks of the question, or takes it only through another organization's 501(c)(3) and the AG team holds off | 8 | Not needed unless one of those happens. Design open question 6 |
+| Zeffy's yes, that it takes the company as an LLC working toward 501(c)(3) status | 8 | Met on 23 December 2026. The account was set up by 22 December 2026, and its bank and identity check said it could accept payments. On 23 December 2026 the maintainer read its organization information: the legal name includes "LLC", supplied when the account was created, the organization type is "Nonprofit organization that cannot emit tax receipts", and Zeffy has approved the account. That approval counts as Zeffy's yes ([decision record 0006](../../decisions/0006-zeffys-approval-counts-as-its-yes.md)). It has no campaign yet. Design open question 6 |
+| The choice of an alternative, if Zeffy later says it cannot take the company, pauses or closes the account, or takes it only through another organization's 501(c)(3) and the AG team holds off | 8 | Not needed unless one of those happens. Design open question 6 |
 | Who sells the tickets for Collections, on 21 March 2027, and when they go on sale | 8 | Not answered (see Now). Design open question 5 |
 | The lawyer's answers on merch given for gifts, and on Colorado registration and sales tax | 8 | Not asked. Needed before the store opens and before the next merch table. Design open questions 8 and 9 |
 | The Elementor Pro and Tickera renewal dates | 9, 11 | Not recorded (see Now). If cutover has not happened by the first of them, the freeze is decided again |
@@ -122,10 +129,10 @@ on 22 December 2026 after the maintainer set up the accounts.
 
 ## If something never arrives
 
-- If Zeffy says it cannot take the company, has not answered within three weeks of the written question, or takes it
-  only through another organization's 501(c)(3) and the AG team holds off, the maintainer and the AG team choose an
-  alternative, with Ticket Tailor and Square as the first candidates, in time for the next show that sells tickets,
-  and increment 8 is replanned around it.
+- If Zeffy later says it cannot take the company, pauses or closes the account, or takes it only through another
+  organization's 501(c)(3) and the AG team holds off, the maintainer and the AG team choose an alternative, with
+  Ticket Tailor and Square as the first candidates, in time for the next show that sells tickets, and increment 8 is
+  replanned around it.
 - If Zeffy's store cannot keep stock for each size and color pair, each color becomes an item of its own with sizes
   as its one variant, or the content lead counts stock by hand. A store that fails its test stays shut.
 - If Zeffy's store is not open by cutover, the online shop closes a few days before it, and merch is sold in person
@@ -163,7 +170,7 @@ on 22 December 2026 after the maintainer set up the accounts.
   A, B and C versions where a choice is open. The mock-ups stay outside the repository, because their content does.
 - Until the company's own 501(c)(3) arrives, no tax receipt goes out in the company's name. The site calls a gift
   tax-deductible only when it goes through Fractured Atlas, in Fractured Atlas's approved wording.
-- No interim payment service is set up while Zeffy answers
+- No interim payment service is set up before Zeffy is in place
   ([decision record 0002](../../decisions/0002-zeffy-without-interim-services.md)).
 - The repository is public. Credentials live in each service's own settings, or in a git-ignored file on the
   maintainer's computer, and never in a file the repository tracks. Every diff is read for secrets before it is
@@ -269,6 +276,135 @@ Elementor. If she does not, EmDash gets the same test on the same Astro site wit
   Administrator during this increment (design open question 7).
 - AG team: the company's legal name for the license (design open question 2), whenever it is to hand.
 
+### Done, 23 December 2026, with two checks open
+
+Everything below was on main by 23 December 2026. Two checks wait for the AG team, which is away until about
+5 January 2027: the content lead's own test in Sanity, and a second person on each account. The checkbox stays
+unticked until both are done.
+
+What landed:
+
+- An Astro static site in `site/` and a Sanity Studio in `studio/`, with one content type, Event: a title; a web
+  address, generated from the title; the start date and time, shown in Denver time and stored in UTC; the venue and
+  the venue address; a description, which takes three levels of heading, bold, italics, lists and links; an optional
+  flyer with required alt text; and an optional ticket link. The venue address is a field of its own because the
+  design asks for one, though this increment's Delivers named only the venue.
+- `/events/`, listing upcoming events soonest first, each with a page of its own. An event is upcoming through the
+  whole of its start day in Denver, judged when the site is built, as the maintainer decided on 22 December 2026.
+  `/` redirects to `/events/` with a temporary 302 until the home page exists.
+- The Worker `website`, with static assets and no Worker code, at website.authentic-grooves.workers.dev. Cloudflare's
+  Workers Builds builds it from `main`, with the root directory `/site/`, the build command `npm run build`, the
+  deploy command `npx wrangler deploy` and preview builds off. Each package pins Node 24.24.0 in its `.nvmrc` and npm
+  11.21.3 through `packageManager`. npm 11.21 runs a dependency's install script only when `allowScripts` approves
+  it, so esbuild and workerd are approved by exact version.
+- `site/wrangler.jsonc`, which sets `workers_dev` and `preview_urls` to `true` and has no `route` or `routes`.
+- Header rules in `_headers` that send `X-Robots-Tag: noindex` for `https://:version.:subdomain.workers.dev/*`,
+  `https://redesign.authenticgrooves.com/*` and `https://test.authenticgrooves.com/*`, and nothing for the bare
+  domain or www. There is no robots.txt, because a robots.txt that blocks crawlers stops them reading the header.
+- The new-site banner on every page, as an ordinary block at the top rather than pinned over the content.
+- The Studio, hosted by Sanity at https://authentic-grooves.sanity.studio and deployed by the maintainer with
+  `npx sanity deploy` from his own signed-in command line on 22 December 2026. Its appId is in `studio/sanity.cli.js`,
+  and auto-updates are on.
+- A Sanity webhook that calls a Cloudflare deploy hook named `sanity-publish` on create, update and delete, with
+  drafts off, a filter leaving out image and file uploads (`!(_type in ["sanity.imageAsset", "sanity.fileAsset"])`)
+  and the projection `{_id}`. The hook's address lives only in Sanity's webhook settings.
+- Checks on every push, in GitHub Actions with a read-only token and no secrets: lint in both packages; the site's
+  tests over the HTML built from made-up sample events in `site/tests/fixtures/`, covering titles, dates, venues,
+  ticket links, the banner, past events left out and hostile description content; a check that `wrangler dev` sends
+  the noindex header for each preview host and not for authenticgrooves.com or www; an axe scan at 360 px and
+  1280 px; and the Studio's rule tests, Sanity's schema check and a Studio build. Sample events build only into
+  `site/dist-sample/`, which is never uploaded, and a Cloudflare build refuses them.
+
+Decisions made in this increment:
+
+- redesign.authenticgrooves.com, and at cutover the main domain, are attached in Cloudflare's dashboard, never in the
+  repository's configuration. Once the Worker configuration has any routes, a deploy replaces the dashboard's
+  ([Cloudflare](https://developers.cloudflare.com/workers/wrangler/deprecations/#other-deprecated-behavior)), and this
+  plan makes cutover and rollback dashboard changes. Cloudflare's pages do not say whether a deploy leaves a
+  dashboard custom domain in place, so increment 3 confirms it after the next rebuild.
+- Wrangler rather than Cloudflare's newer `cf` command line. Workers Builds runs Wrangler by default and the pages
+  this increment relied on document Wrangler, while `cf` reached 1.0 on 8 December 2026. It gets another look in
+  increment 6, when the nightly job adds Worker code.
+
+How you know it worked, item by item, with times in Denver:
+
+- The content lead's test: open. At the AG team's wish and with its permission, the maintainer published the first
+  real event himself instead: Previews & Pairings, with its real details, which stays on the site. Her test, with her
+  own Word document and her own phone, follows her return, with another real event such as Collections.
+- Pasting from Word: open, part of her test. The maintainer's event used text pasted from elsewhere, and its blank
+  lines became line breaks inside one paragraph.
+- A draft stays off the site: observed on 23 December 2026 at 12:54 pm. Edits saved as a draft, to the title, the
+  description and the flyer description, started no Cloudflare build, and the live page and Sanity's published
+  content were unchanged.
+- Within a few minutes of publishing: the maintainer published at 12:44 pm on 23 December 2026, and the build the
+  deploy hook started was live about a minute later. The page read well on his phone. The design had guessed a
+  minute or two. Her phone is open, part of her test.
+- The title change: published at 12:55 pm. At 12:56 pm the list and the page showed "Previews & Pairings 2027", and
+  the web address stayed `previews-and-pairings`.
+- The header and the banner: on 22 December 2026, requests with a descriptive User-Agent to
+  website.authentic-grooves.workers.dev and to the version address 1c5ed3f3-website.authentic-grooves.workers.dev
+  answered `/` with a 302 to `/events/`, `/events/` with a 200 and a missing page with a 404, each with
+  `X-Robots-Tag: noindex`, and the pages showed the banner. The dashboard shows a version's ID but no address. The
+  version address is the ID's first 8 characters before `-website`, which was observed and not found in Cloudflare's
+  pages.
+- The automated check on GitHub: 7 runs of the Checks workflow between 05:15 and 22:28 UTC on 23 December 2026, on
+  commits d33699d, 4b72eb0, 07573cb and 48e23b1 across the branches, and all succeeded.
+- A second person from the AG team: open while the AG team is away.
+- A broken build leaves the previous version live: on 22 December 2026 the build command was set to
+  `npm run build && exit 1` and the last build retried. It failed before deploying, the site answered byte for byte
+  as before, the dashboard still showed version 1c5ed3f3 active, and the command was put back. That confirms what
+  this check marked *Inferred*.
+
+Deviations and stumbles:
+
+- The first Cloudflare build ran at the top of the repository and failed with "Could not read package.json", because
+  the root directory setting had not taken. Setting it to `/site/` and retrying the build fixed it.
+- The maintainer made the first event himself, as above.
+- The flyer is optional, with its alt text required whenever there is one, as the maintainer approved on
+  22 December 2026. This increment's Delivers can be read as asking for a flyer on every event.
+- His event first showed the Sunday performance time only on the flyer, against the design's rule that a flyer never
+  holds the only copy of a detail. The description now carries it. The event's reservation link led to a Google Form,
+  which corrected the records about Tickera
+  ([decision record 0005](../../decisions/0005-previews-and-pairings-without-tickera.md)).
+
+Still unverified, and notes for later increments:
+
+- The webhook's delete trigger has not fired.
+- A real flyer has loaded from Sanity's image CDN at 400, 800 and 1200 px; how it looks on her phone is open.
+- An address with no page, an event's page the day after included, is a blank 404 with no banner: increment 5 or 6.
+- "Get tickets" reads oddly for a free reservation: increment 6, with the price in words.
+- Times show without "Denver", and the venue address is not a map link: increment 5.
+- Description headings show a size smaller than the editor picked: increment 5.
+- A two-night show needs two events until increment 6's end time, and then when it stops being upcoming is open.
+- An event stays listed after its day until the next publish, until increment 6's nightly rebuild.
+- `npm audit` finds 5 build-time advisories in the site, through astro to svgo; its only fix downgrades astro.
+- `npm audit` finds 17 build-time advisories in the Studio's command-line tools.
+
+Review:
+
+- Six reviewers ran on 22 December 2026 over the code at d33699d, each against a different source: current
+  documentation for Astro, Sanity, Cloudflare, npm and GitHub Actions (GPT-5.6 Sol); every cited source and the run
+  logs (Kimi K3); a senior engineer's read of the whole repository (GPT-5.6 Sol); a cold read as the maintainer, the
+  content lead and a phone visitor (Kimi K3); a red team against the plan (GPT-5.6 Sol); and a fresh clone of the
+  branch, run by hand, with the header rules served locally by host and a browser pass against chosen WCAG 2.2 AA
+  checks: keyboard use, visible focus, reflow at 320 px, text spacing, contrast, target sizes, headings, page titles
+  and language (Claude Opus 5.5). No screen reader and no browser zoom were tried. They raised 21 findings,
+  0 blocking, 8 should fix and 13 notes, of which 19 were distinct. None was rejected. One was re-rated from should
+  fix to note: a test building from published and draft events, because sample fixtures cannot imitate Sanity's own
+  draft handling, so the client settings test and the live draft check stand together. The reviewers dropped 41
+  leads after checking them.
+- The fixes, in commit 4b72eb0, added `npm run dev:sample`, plainer help in the Studio, tests for hostile content and
+  for the Studio's rules, the served-header test, ESLint in both packages, and CI steps for them. A follow-up review
+  on GPT-5.6 Sol found 10 of the 11 fixes landed and 1 partly, the Studio's lint globals, which was finished before
+  the commit. It also made one note on the fix report's wording, which the commit message did not repeat.
+- This entry, the paragraph about the AG team's absence, decision record 0006 and the documentation changes made
+  with them were reviewed on 23 December 2026 by two reviewers: one against the sources, meaning the run logs, git
+  history, GitHub's public API, the live site and the Cloudflare and Zeffy pages cited (GPT-5.6 Sol), and one reading
+  cold as the maintainer and as a fresh session, against AGENTS.md's writing rules (Kimi K3). They raised 0 blocking,
+  1 should fix and 6 notes. The should fix, that "a WCAG 2.2 AA browser pass" overstated the checks that ran, and 5
+  notes were applied. One note was rejected: 3 table rows over 120 characters, which were over before and cannot
+  wrap. The reviewers dropped 14 leads after checking them.
+
 ## 2. The pay-or-give page on the old site
 
 ### Delivers
@@ -285,7 +421,7 @@ Elementor. If she does not, EmDash gets the same test on the same Astro site wit
 
 ### Deliberately not
 
-- Zeffy's links, which the page gains in increment 8, once Zeffy has said yes.
+- Zeffy's links, which the page gains in increment 8.
 - Any new payment service
   ([decision record 0002](../../decisions/0002-zeffy-without-interim-services.md)).
 - Tax receipts in the company's name, or moving gifts off Fractured Atlas. Both wait for the company's own 501(c)(3).
@@ -638,11 +774,14 @@ come first, so that whatever runs late is a page cutover does not need.
 
 ### Delivers
 
-The setup can start now. Nothing takes money before Zeffy has said yes in writing that it takes the company as it is
-now, a prerequisite above, and the tickets for the next show that sells them are ready before they go on sale:
+The setup can start now, and campaigns can take money, because Zeffy has accepted the company as it is now, a
+prerequisite above ([decision record 0006](../../decisions/0006-zeffys-approval-counts-as-its-yes.md)). The store
+waits for the lawyer, and the tickets for the next show that sells them are ready before they go on sale:
 
 - The account the company owner owns, on which the maintainer was already a user with full access by 22 December
-  2026, when its bank and identity check said it could accept payments.
+  2026, when its bank and identity check said it could accept payments. By 23 December 2026 Zeffy had approved it,
+  with a legal name that includes "LLC" and the organization type "Nonprofit organization that cannot emit tax
+  receipts".
 - Tickets for the next show that sells them, set up on Zeffy by the content lead, unless a venue sells them. Tickets
   can go live before the store.
 - A user on the company's Zeffy account, added by the company owner, for each person who takes payments at the door
@@ -662,20 +801,20 @@ now, a prerequisite above, and the tickets for the next show that sells them are
 - The WooCommerce shop closed once the store opens, its shop page linking to the new store, so the same stock is never
   sold in two places.
 
-If Zeffy takes the company only through another organization's 501(c)(3), the AG team decides by its test of
+If Zeffy later takes the company only through another organization's 501(c)(3), the AG team decides by its test of
 5 November: simple to set up now and simple to switch away from later, with that
 organization's agreement in writing. The account is then in that organization's name, the one exception to the
 company owning every account. Fractured Atlas cannot be that organization.
 
-If Zeffy says it cannot take the company, or the AG team holds off on that route, the maintainer and the AG team
-choose an alternative, with Ticket Tailor and Square as the first candidates, in time for the next show that sells
-tickets. This increment is then replanned around it.
+If Zeffy later says it cannot take the company, or pauses or closes the account, or the AG team holds off on that
+route, the maintainer and the AG team choose an alternative, with Ticket Tailor and Square as the first candidates,
+in time for the next show that sells tickets. This increment is then replanned around it.
 
 Either way, gifts keep going through Fractured Atlas, and a show never switches service once its sales have started.
 
 ### Deliberately not
 
-- An interim service while Zeffy answers
+- An interim service before Zeffy is in place
   ([decision record 0002](../../decisions/0002-zeffy-without-interim-services.md)).
 - Tax receipts in the company's name, or moving gifts off Fractured Atlas. Both wait for the company's own 501(c)(3).
 - Zeffy through Fractured Atlas, which Fractured Atlas does not allow.
@@ -687,13 +826,17 @@ Either way, gifts keep going through Fractured Atlas, and a show never switches 
 ### Why this shape
 
 Zeffy does not depend on the new site, because the old site can link to it as easily as the new one, so it lands
-whenever Zeffy says yes and nothing in the code waits for it. Moving tickets and merch to it takes them off WordPress
+whenever its setup is done and nothing in the code waits for it. Moving tickets and merch to it takes them off WordPress
 plugins before cutover and ends card fees on them. Tickets come before the store because they race the on-sale date,
 and the store waits on its stock test and the lawyer. No show uses Tickera, so whatever sells the next show's
 tickets has to be ready before they go on sale.
 
 ### How you know it worked
 
+- The first payment through Zeffy is the maintainer's own test purchase, with his own card, from a ticket campaign or
+  from the store test item with a size and a color, made for the purpose. It is refunded, and the campaign is closed
+  or unpublished afterwards, because Zeffy publishes a campaign as soon as its setup is finished
+  ([Zeffy](https://support.zeffy.com/understanding-campaign-visibility-and-privacy-38obv)).
 - A test ticket bought on one phone appears on the door list and scans as checked in on the door phone. It is refunded
   afterwards, and its fees, and any Zeffy tip, are written off as the cost of the test.
 - The test item shows whether Zeffy keeps stock for each size and color pair, and the Done entry records the answer.
@@ -703,7 +846,8 @@ tickets has to be ready before they go on sale.
 - No payment produces a tax receipt in the company's name.
 - The old site's pay-or-give page leads to Zeffy for tickets and merch.
 - The WooCommerce shop is closed, and its shop page links to the new store.
-- Zeffy's written yes is kept with the company's records, and the Done entry notes its date.
+- The account's organization information still shows the legal name with "LLC", the type "Nonprofit organization
+  that cannot emit tax receipts" and Zeffy's approval, and the Done entry notes the date it was read.
 - On the alternative path, the Done entry records the alternative chosen and why, and the replanned increment carries
   its own checks.
 
@@ -717,9 +861,7 @@ tickets has to be ready before they go on sale.
 - Company owner: a Zeffy user for each person who takes payments at the door or the merch table.
 - AG team: a door phone that passes the setup checks of Zeffy's Tap to Pay app: an iPhone XS or later on iOS 17 or
   newer, or a recent Android phone, and not a tablet.
-- Company owner: Zeffy's yes in writing that it takes the company as an LLC working toward 501(c)(3) status, asked
-  from her account in a message that describes the company accurately (design open question 6), before the first
-  campaign takes money. No answer within three weeks counts as a no.
+- Maintainer: his own card for the first test purchase, which is refunded.
 - AG team: who sells the tickets for Collections, and when they go on sale (design open question 5).
 - AG team and maintainer: if it comes to it, the research and the choice of an alternative.
 

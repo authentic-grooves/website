@@ -122,23 +122,22 @@ his regular attention is a cost.
   registrations through a Google Form, linked from the old site's events page, and sells no tickets.
 - Zeffy carries money only once it accepts the company: it verifies the account with the company described
   accurately, as an LLC working toward 501(c)(3) status, or says yes in writing. Zeffy's eligibility page asks for a
-  nonprofit or registered charity, though not 501(c) status, lets nonprofits still waiting for that status start, and
-  shuts out for-profit businesses unless they raise money for a verified nonprofit
-  ([Zeffy eligibility](https://support.zeffy.com/is-my-organization-eligible-to-use-zeffy-8m24r)). Its fiscal
-  sponsorship page says formal nonprofit status is not needed. The question is whether Zeffy counts this LLC as a
-  nonprofit, and the written question to Zeffy quotes both pages. Through another organization's 501(c)(3), acting as
-  fiscal sponsor, the account is in that organization's name, under its EIN, and every payment goes to its bank
-  account
+  nonprofit or registered charity, though not 501(c) status, lets a US organization still waiting for that status
+  start with an EIN and a bank account in its name, and shuts out for-profit businesses unless they raise money for a
+  verified nonprofit ([Zeffy eligibility](https://support.zeffy.com/is-my-organization-eligible-to-use-zeffy-8m24r)).
+  Its fiscal sponsorship page says formal nonprofit status is not needed. Through another organization's 501(c)(3),
+  acting as fiscal sponsor, the account is in that organization's name, under its EIN, and every payment goes to its
+  bank account
   ([Zeffy fiscal sponsorship](https://support.zeffy.com/fiscal-sponsorships-on-zeffy-us-accounts-hkban)). Zeffy issues
   US tax receipts only for registered 501(c)(3) organizations
   ([Zeffy receipts](https://support.zeffy.com/setting-up-your-account-to-generate-receipts-e2fi1)). By 22 December
   2026 the company had a free Zeffy account, set up as an organization working toward 501(c)(3) status, whose bank and
-  identity check said it could accept payments, with nothing else in it yet. Nobody has confirmed that its setup
-  described the company as an LLC, so that check does not yet count as Zeffy accepting the company. A written
-  question goes to Zeffy, describing the company accurately and quoting both pages, and no campaign takes money before
-  a yes. No answer within three weeks of the question counts as a no
-  ([decision record 0004](decisions/0004-both-sites-side-by-side.md)). Until Zeffy takes money, tickets and merch keep
-  selling as they do now, on the old site, and no other service is set up
+  identity check said it could accept payments, with nothing else in it yet. On 23 December 2026 the maintainer read
+  its organization information: the legal name includes "LLC", supplied when the account was created, the
+  organization type is "Nonprofit organization that cannot emit tax receipts", and Zeffy has approved the account.
+  That meets the test, so Zeffy has accepted the company, and no written question goes to it
+  ([decision record 0006](decisions/0006-zeffys-approval-counts-as-its-yes.md)). Until Zeffy takes money, tickets
+  and merch keep selling as they do now, on the old site, and no other service is set up
   ([decision record 0002](decisions/0002-zeffy-without-interim-services.md)).
 - Fractured Atlas stays the route for tax-deductible gifts, whatever Zeffy answers, until the company's own 501(c)(3)
   determination arrives. It rules itself out as Zeffy's sponsor: its sponsorship cannot take ticket, class or merch
@@ -244,10 +243,10 @@ made in more than one place, which is part of why the look is fiddly to change (
 
 - An [Astro](https://astro.build) site, built into static files and served by Cloudflare.
 - Content lives in [Sanity](https://www.sanity.io). Editors work in Sanity Studio, which Sanity hosts. Publishing calls
-  a Cloudflare deploy hook, which rebuilds the site, and the change is live within minutes (*Inferred*: a minute or
-  two). The hook's web address is itself the credential, so it lives in Sanity's settings and never in the repository
-  ([Cloudflare](https://developers.cloudflare.com/workers/ci-cd/builds/deploy-hooks/)). The build reads published
-  content only, so drafts never reach the site.
+  a Cloudflare deploy hook, which rebuilds the site, and the change is live within minutes: about a minute, observed
+  on 23 December 2026. The hook's web address is itself the credential, so it lives in Sanity's settings and never
+  in the repository ([Cloudflare](https://developers.cloudflare.com/workers/ci-cd/builds/deploy-hooks/)). The build
+  reads published content only, so drafts never reach the site.
 - A small scheduled job on Cloudflare rebuilds the site every night, so past events retire on time, and exports the
   content to private storage in the company's Cloudflare account. If a night's run fails, two people hear about it
   (*Inferred*: how is settled in the build).
@@ -267,12 +266,16 @@ made in more than one place, which is part of why the look is fiddly to change (
   authenticgrooves.com and the rules never follow the site onto the main domain. A fixed banner in the site's layout,
   separate from the editors' announcement banner, says it is the new site in progress and links to
   authenticgrooves.com. The banner and the redesign rule come off at cutover
-  ([decision record 0004](decisions/0004-both-sites-side-by-side.md)).
+  ([decision record 0004](decisions/0004-both-sites-side-by-side.md)). redesign.authenticgrooves.com, and at cutover
+  the main domain, are attached to the site in Cloudflare's dashboard, never in the repository, because once the
+  Worker's configuration has any routes, a deploy replaces the dashboard's
+  ([Cloudflare](https://developers.cloudflare.com/workers/wrangler/deprecations/#other-deprecated-behavior)).
 - The new site is announced, if the AG team wants, as coming, with redesign.authenticgrooves.com only once that
   address works. The workers.dev address is never announced: nothing can redirect it at cutover, and Cloudflare means
   it for projects that are not business-critical
   ([Cloudflare](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)).
-- [Zeffy](https://www.zeffy.com) handles tickets, merch, sign-ups and payments in person once it accepts the company:
+- [Zeffy](https://www.zeffy.com), which has accepted the company, handles tickets, merch, sign-ups and payments in
+  person:
   tickets with QR e-tickets checked in by phone
   ([Zeffy check-in](https://support.zeffy.com/checking-in-guests-the-day-of-your-event-scan-their-e-ticket-or-check-them-in-manually-using-the-check-in-manager-kpd21)),
   the merch store with sizes, colors and stock
@@ -280,15 +283,15 @@ made in more than one place, which is part of why the look is fiddly to change (
   to Pay on a phone at the door and the merch table
   ([Zeffy in person](https://support.zeffy.com/accept-in-person-payments-with-a-card-reader-or-a-qr-code-8n6vm)), and
   registrations for classes and programs. Gifts move to it only once the company has its own 501(c)(3).
-- While Zeffy answers, nothing new is set up. Merch keeps selling through WooCommerce on the old site, payments in
+- Until Zeffy takes money, nothing new is set up. Merch keeps selling through WooCommerce on the old site, payments in
   person carry on as they do now, and gifts go through Fractured Atlas. No show sells through Tickera. On the new
   site, an upcoming show of the company's own can have no ticket link yet, and its page then says tickets are
   coming. The store link in site settings can stay empty too, and the merch page then says merch is sold at shows
   ([decision record 0002](decisions/0002-zeffy-without-interim-services.md)).
-- If Zeffy says in writing that it cannot take the company, or has not answered within three weeks of the written
-  question, or takes it only through another organization's 501(c)(3) and the AG team holds off, as it said it would
-  if that route is not simple, the maintainer and the AG team research an alternative and choose it in time for the
-  next show that sells tickets. The first candidates, found on 2 November 2026, are:
+- If Zeffy later says that it cannot take the company, or pauses or closes the account, or takes it only through
+  another organization's 501(c)(3) and the AG team holds off, as it said it would if that route is not simple, the
+  maintainer and the AG team research an alternative and choose it in time for the next show that sells tickets. The
+  first candidates, found on 2 November 2026, are:
   - Ticket Tailor for tickets, at about $0.85 a ticket plus card fees
     ([Ticket Tailor](https://www.tickettailor.com/pricing)), with a free check-in app
     ([Ticket Tailor](https://help.tickettailor.com/en/articles/1966803-how-to-download-and-invite-your-team-to-the-check-in-app));
@@ -596,7 +599,7 @@ That change is an epic of its own, because nobody can date it. When the determin
 |---|---|---|
 | Hosting | $480 a year for the droplet | $0 |
 | Site software | Elementor Pro and Tickera renewals | $0. Astro is open source, and Sanity is on its free plan |
-| Card payments | Stripe's standard 2.9% + 30¢ ([Stripe](https://stripe.com/pricing)), so a $25 ticket loses $1.03 | $0 on Zeffy once it accepts the company, and today's fees until then. If Zeffy says no, the alternative's own fees, such as about $0.85 a ticket on Ticket Tailor plus card fees |
+| Card payments | Stripe's standard 2.9% + 30¢ ([Stripe](https://stripe.com/pricing)), so a $25 ticket loses $1.03 | $0 on Zeffy once sales move to it, and today's fees until then. If Zeffy later stops taking the company, the alternative's own fees, such as about $0.85 a ticket on Ticket Tailor plus card fees |
 | Donations | 8% to Fractured Atlas, card fees on the Stripe link | 8% to Fractured Atlas until the company's own 501(c)(3), then $0 on Zeffy. Whether the Stripe link stays is open question 4 |
 | Email | Gmail | $0 for forwarding through Cloudflare. Google Workspace for Nonprofits, also $0, needs the company's own 501(c)(3). Sending through Cloudflare needs its $5-a-month plan |
 | DNS | DigitalOcean | $0 on Cloudflare |
@@ -636,10 +639,11 @@ code change for the maintainer working with an agent.
   media library.
 - Zeffy through Fractured Atlas. Fractured Atlas's sponsorship cannot take ticket, class or merch money, and its
   projects may not open services in its name.
-- Ticket Tailor and Square as an interim while Zeffy answers, which would move every place of sale twice for a few
-  weeks' use ([decision record 0002](decisions/0002-zeffy-without-interim-services.md)). They are the first
-  candidates if Zeffy says no. Ticket Tailor lists discounts for not-for-profits, though its half-price fees for
-  registered charities would not apply yet ([Ticket Tailor](https://www.tickettailor.com/pricing)), and Square Online,
+- Ticket Tailor and Square as an interim before Zeffy is in place, which would move every place of sale twice for a
+  few weeks' use ([decision record 0002](decisions/0002-zeffy-without-interim-services.md)). They are the first
+  candidates if Zeffy later stops taking the company. Ticket Tailor lists discounts for not-for-profits, though its
+  half-price fees for registered charities would not apply yet ([Ticket Tailor](https://www.tickettailor.com/pricing)),
+  and Square Online,
   at 3.3% + 30¢ an online sale on its free plan ([Square](https://squareup.com/us/en/online-store/plans)), qualifies
   only if it passes the sold-out test. As the long-term answer they lose to Zeffy, which does the same jobs for $0.
 
@@ -648,11 +652,11 @@ code change for the maintainer working with an agent.
 - The content lead may find Sanity Studio no easier than Elementor, which would sink the design. She tries it on a
   real event before anything else is built on it. If it fails her, EmDash gets the same test on the same Astro site
   within a week.
-- Zeffy may not count the company as a nonprofit, though its bank and identity check says the account can accept
-  payments, or may take it only through another organization's 501(c)(3), which would put every payment, tickets and
-  merch included, through that organization's bank account. An alternative then needs researching and setting up
-  before the next show that sells tickets, which cannot sell through Tickera. A silent Zeffy counts as a no three
-  weeks after the written question, so the research starts in time.
+- Zeffy approved the account with the company's legal name, which includes "LLC", but its eligibility page shuts out
+  for-profit businesses, so it may later say it cannot take the company, pause or close the account, or take it only
+  through another organization's 501(c)(3) (*Inferred*). That last route would put every payment, tickets and merch
+  included, through that organization's bank account. An alternative then needs researching and setting up before
+  the next show that sells tickets, which cannot sell through Tickera.
 - Running side by side has no natural end, and a design of the site's own takes more rounds than restyling the old
   one would (*Inferred*). Meanwhile the old site's frozen content ages and two public sites show the company. The
   launch set and the agreement of the content lead, the company owner and the maintainer decide when it ends. The
@@ -690,15 +694,15 @@ code change for the maintainer working with an agent.
 5. Will a venue sell the tickets for Collections on 21 March 2027, as AXS did in 2026, and if not, when do they go on
    sale? No show uses Tickera, so they sell on Zeffy, on the alternative if Zeffy says no, or on the venue's
    ticketing. Previews & Pairings itself takes free registrations through a Google Form. For the AG team, now.
-6. Will Zeffy take the company as it is now, counting the LLC as a nonprofit? By 22 December 2026 the company had a
-   Zeffy account, set up as an organization working toward 501(c)(3) status, whose bank and identity check said it
-   could accept payments. Whether its setup described the company as an LLC was not confirmed. So a written question
-   goes to Zeffy now, describing the company accurately and quoting both Zeffy's eligibility and its fiscal
-   sponsorship pages, and no campaign takes money before a yes. No answer within three weeks counts as a no. If Zeffy
-   takes the company only through another organization's 501(c)(3), is that simple to set up now and simple to switch
-   away from later, knowing that every payment would go to that organization's bank account? Fractured Atlas cannot
-   be that organization. If that route fails the test, or Zeffy says no, which alternative? For the company owner,
-   who owns the Zeffy account, with the maintainer, who has full access to it, Zeffy and the lawyer.
+6. Will Zeffy take the company as it is now, counting the LLC as a nonprofit? Answered on 23 December 2026: yes. The
+   account's organization information gives a legal name that includes "LLC", supplied when the account was created,
+   and the type "Nonprofit organization that cannot emit tax receipts", and Zeffy has approved the account. That
+   meets decision record 0001's test, so no written question goes to Zeffy
+   ([decision record 0006](decisions/0006-zeffys-approval-counts-as-its-yes.md)). If Zeffy later says it cannot take
+   the company, or pauses or closes the account, the maintainer and the AG team choose an alternative. If it later
+   takes the company only through another organization's 501(c)(3), the AG team asks whether that is simple to set up
+   then and simple to switch away from later, knowing that every payment would go to that organization's bank
+   account. Fractured Atlas cannot be that organization.
 7. Who, besides the maintainer, can get into each account: GitHub, Cloudflare, Sanity, Zeffy and any payment app,
    GoDaddy until the transfer, and Google Search Console? For the AG team.
 8. How should the merch table, the donation-based classes and tickets to fundraisers work now? Through Fractured
@@ -718,5 +722,5 @@ code change for the maintainer working with an agent.
 
 Prices and plan limits were checked on 2 November 2026, the rules added after the AG team's meeting were checked
 on 5 November 2026, and Cloudflare's pages on custom domains, workers.dev and version addresses, and Sanity's on its
-Growth trial, were read on 22 December 2026. They change often. Content from the linked sources was rephrased for
-compliance with licensing restrictions.
+Growth trial, were read on 22 December 2026. Zeffy's eligibility page was read again on 23 December 2026. They change
+often. Content from the linked sources was rephrased for compliance with licensing restrictions.

@@ -5,7 +5,9 @@ Date: 22 December 2026
 Status: Accepted on 22 December 2026, when the maintainer approved it, the agent's proposals marked below included.
 Superseded in part on 23 December 2026 by [decision record 0005](0005-previews-and-pairings-without-tickera.md), which
 drops the Tickera condition for cutover and turns the rule that no show after Previews & Pairings uses Tickera into a
-rule that no show uses it.
+rule that no show uses it. Superseded in part on 23 December 2026 by
+[decision record 0006](0006-zeffys-approval-counts-as-its-yes.md), which drops the written question to Zeffy and the
+rule that no answer within three weeks counts as a no.
 
 ## Context
 
